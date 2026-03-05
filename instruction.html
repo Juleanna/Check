@@ -1,0 +1,1419 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Windows Diagnostics Toolkit - Інструкція</title>
+    <style>
+        :root {
+            --bg: #0d1117;
+            --card: #161b22;
+            --border: #30363d;
+            --text: #e6edf3;
+            --text-dim: #8b949e;
+            --accent: #58a6ff;
+            --green: #3fb950;
+            --yellow: #d29922;
+            --red: #f85149;
+            --orange: #db6d28;
+            --purple: #bc8cff;
+            --cyan: #39d2c0;
+        }
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+            background: var(--bg);
+            color: var(--text);
+            line-height: 1.7;
+            padding: 20px;
+        }
+        .container { max-width: 1100px; margin: 0 auto; }
+
+        /* Header */
+        .header {
+            text-align: center;
+            padding: 40px 20px;
+            background: linear-gradient(135deg, #1a1e2e 0%, #0d1117 100%);
+            border: 1px solid var(--border);
+            border-radius: 16px;
+            margin-bottom: 30px;
+        }
+        .header h1 { font-size: 2.2em; margin-bottom: 10px; }
+        .header h1 span { color: var(--accent); }
+        .header p { color: var(--text-dim); font-size: 1.1em; }
+        .badge {
+            display: inline-block;
+            padding: 4px 12px;
+            border-radius: 20px;
+            font-size: 0.8em;
+            font-weight: 600;
+            margin: 5px 3px;
+        }
+        .badge-blue { background: #1f3a5f; color: var(--accent); }
+        .badge-green { background: #1a3a2a; color: var(--green); }
+        .badge-purple { background: #2a1a3a; color: var(--purple); }
+
+        /* Table of Contents */
+        .toc {
+            background: var(--card);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            padding: 25px 30px;
+            margin-bottom: 30px;
+        }
+        .toc h2 { color: var(--accent); margin-bottom: 15px; font-size: 1.3em; }
+        .toc-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 8px;
+        }
+        .toc a {
+            color: var(--text-dim);
+            text-decoration: none;
+            padding: 6px 10px;
+            border-radius: 6px;
+            transition: all 0.2s;
+            display: block;
+        }
+        .toc a:hover { background: #1f2937; color: var(--accent); }
+        .toc a .toc-icon { margin-right: 8px; }
+
+        /* Sections */
+        .section {
+            background: var(--card);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            padding: 30px;
+            margin-bottom: 20px;
+        }
+        .section h2 {
+            font-size: 1.5em;
+            margin-bottom: 20px;
+            padding-bottom: 10px;
+            border-bottom: 1px solid var(--border);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        .section h3 {
+            font-size: 1.15em;
+            margin: 20px 0 10px;
+            color: var(--accent);
+        }
+        .section h4 {
+            font-size: 1em;
+            margin: 15px 0 8px;
+            color: var(--cyan);
+        }
+        .section-icon { font-size: 1.4em; }
+
+        /* File cards */
+        .file-card {
+            background: #1c2333;
+            border: 1px solid var(--border);
+            border-radius: 10px;
+            padding: 20px;
+            margin: 15px 0;
+        }
+        .file-card .file-name {
+            font-family: 'Cascadia Code', 'Fira Code', monospace;
+            color: var(--green);
+            font-size: 1.1em;
+            font-weight: 600;
+        }
+        .file-card .file-desc {
+            color: var(--text-dim);
+            margin-top: 5px;
+        }
+        .file-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 15px;
+            margin: 15px 0;
+        }
+
+        /* Code blocks */
+        code {
+            font-family: 'Cascadia Code', 'Fira Code', 'Consolas', monospace;
+            background: #1c2333;
+            padding: 2px 8px;
+            border-radius: 4px;
+            font-size: 0.9em;
+            color: var(--cyan);
+        }
+        pre {
+            background: #0d1117;
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            padding: 16px 20px;
+            overflow-x: auto;
+            margin: 10px 0;
+            font-family: 'Cascadia Code', 'Fira Code', 'Consolas', monospace;
+            font-size: 0.9em;
+            line-height: 1.6;
+        }
+        pre .comment { color: #6a737d; }
+        pre .cmd { color: var(--green); }
+        pre .flag { color: var(--yellow); }
+        pre .path { color: var(--cyan); }
+
+        /* Steps */
+        .steps { counter-reset: step; margin: 15px 0; }
+        .step {
+            position: relative;
+            padding: 15px 15px 15px 60px;
+            margin: 10px 0;
+            background: #1c2333;
+            border-radius: 10px;
+            border-left: 3px solid var(--accent);
+        }
+        .step::before {
+            counter-increment: step;
+            content: counter(step);
+            position: absolute;
+            left: 18px;
+            top: 15px;
+            width: 28px;
+            height: 28px;
+            background: var(--accent);
+            color: #fff;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 700;
+            font-size: 0.85em;
+        }
+        .step-title { font-weight: 600; margin-bottom: 5px; }
+        .step-desc { color: var(--text-dim); font-size: 0.95em; }
+
+        /* Alert boxes */
+        .alert {
+            padding: 15px 20px;
+            border-radius: 8px;
+            margin: 12px 0;
+            display: flex;
+            gap: 12px;
+            align-items: flex-start;
+        }
+        .alert-icon { font-size: 1.3em; flex-shrink: 0; margin-top: 2px; }
+        .alert-info { background: #0c2d48; border-left: 4px solid var(--accent); }
+        .alert-success { background: #0d2818; border-left: 4px solid var(--green); }
+        .alert-warning { background: #2d1f04; border-left: 4px solid var(--yellow); }
+        .alert-danger { background: #3d0c0c; border-left: 4px solid var(--red); }
+
+        /* Tables */
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 12px 0;
+            font-size: 0.92em;
+        }
+        th {
+            background: #1c2333;
+            padding: 10px 14px;
+            text-align: left;
+            border-bottom: 2px solid var(--border);
+            color: var(--accent);
+            font-weight: 600;
+        }
+        td {
+            padding: 10px 14px;
+            border-bottom: 1px solid var(--border);
+        }
+        tr:hover { background: #1a1f2e; }
+
+        /* Status indicators */
+        .status { display: inline-flex; align-items: center; gap: 6px; padding: 3px 10px; border-radius: 12px; font-size: 0.85em; font-weight: 600; }
+        .status-ok { background: #0d2818; color: var(--green); }
+        .status-warn { background: #2d1f04; color: var(--yellow); }
+        .status-bad { background: #3d0c0c; color: var(--red); }
+        .status-info { background: #0c2d48; color: var(--accent); }
+
+        /* Sections analysis reference */
+        .ref-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+            gap: 12px;
+            margin: 15px 0;
+        }
+        .ref-item {
+            background: #1c2333;
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            padding: 14px;
+            transition: border-color 0.2s;
+        }
+        .ref-item:hover { border-color: var(--accent); }
+        .ref-num {
+            display: inline-block;
+            background: var(--accent);
+            color: #fff;
+            width: 24px;
+            height: 24px;
+            border-radius: 50%;
+            text-align: center;
+            line-height: 24px;
+            font-size: 0.75em;
+            font-weight: 700;
+            margin-right: 8px;
+        }
+        .ref-title { font-weight: 600; display: inline; }
+        .ref-desc { color: var(--text-dim); font-size: 0.88em; margin-top: 6px; }
+
+        /* Priority */
+        .priority-badge {
+            display: inline-block;
+            padding: 2px 8px;
+            border-radius: 4px;
+            font-size: 0.75em;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+        .priority-critical { background: var(--red); color: #fff; }
+        .priority-high { background: var(--orange); color: #fff; }
+        .priority-medium { background: var(--yellow); color: #000; }
+        .priority-low { background: var(--green); color: #000; }
+
+        /* Collapsible */
+        details {
+            background: #1c2333;
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            margin: 10px 0;
+            overflow: hidden;
+        }
+        summary {
+            padding: 12px 16px;
+            cursor: pointer;
+            font-weight: 600;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            user-select: none;
+        }
+        summary:hover { background: #242d3d; }
+        details[open] summary { border-bottom: 1px solid var(--border); }
+        details > div { padding: 16px; }
+
+        /* Footer */
+        .footer {
+            text-align: center;
+            padding: 30px;
+            color: var(--text-dim);
+            font-size: 0.9em;
+        }
+
+        /* Print */
+        @media print {
+            body { background: #fff; color: #000; }
+            .section, .file-card, .step, .alert, details, .ref-item, .toc { background: #f8f8f8; border-color: #ddd; }
+            .header { background: #f0f0f0; }
+            code, pre { background: #f0f0f0; }
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            body { padding: 10px; }
+            .header h1 { font-size: 1.5em; }
+            .section { padding: 20px 15px; }
+            .ref-grid, .file-grid, .toc-grid { grid-template-columns: 1fr; }
+        }
+    </style>
+</head>
+<body>
+<div class="container">
+
+<!-- ==================== HEADER ==================== -->
+<div class="header">
+    <h1>&#128736; Windows <span>Diagnostics Toolkit</span></h1>
+    <p>Повна інструкція з використання діагностичних скриптів та аналізу звітів</p>
+    <div style="margin-top: 15px;">
+        <span class="badge badge-blue">diagnose-reboots.ps1</span>
+        <span class="badge badge-green">hardware-check.ps1</span>
+        <span class="badge badge-purple">UPS Інструменти</span>
+    </div>
+</div>
+
+<!-- ==================== TABLE OF CONTENTS ==================== -->
+<div class="toc" id="toc">
+    <h2>&#128218; Зміст</h2>
+    <div class="toc-grid">
+        <a href="#files"><span class="toc-icon">&#128193;</span> 1. Файли у наборі</a>
+        <a href="#requirements"><span class="toc-icon">&#9989;</span> 2. Вимоги для запуску</a>
+        <a href="#launch"><span class="toc-icon">&#128640;</span> 3. Як запускати скрипти</a>
+        <a href="#diag-sections"><span class="toc-icon">&#128200;</span> 4. Секції звіту стабільності (1-51)</a>
+        <a href="#hw-sections"><span class="toc-icon">&#128295;</span> 5. Секції перевірки обладнання</a>
+        <a href="#analysis"><span class="toc-icon">&#128269;</span> 6. Як аналізувати звіти</a>
+        <a href="#severity"><span class="toc-icon">&#128680;</span> 7. Рівні критичності</a>
+        <a href="#common-issues"><span class="toc-icon">&#128030;</span> 8. Типові проблеми та рішення</a>
+        <a href="#ups"><span class="toc-icon">&#128267;</span> 9. Налаштування UPS</a>
+        <a href="#commands"><span class="toc-icon">&#128187;</span> 10. Корисні команди</a>
+        <a href="#faq"><span class="toc-icon">&#10067;</span> 11. Часті запитання</a>
+    </div>
+</div>
+
+<!-- ==================== 1. FILES ==================== -->
+<div class="section" id="files">
+    <h2><span class="section-icon">&#128193;</span> 1. Файли у наборі</h2>
+
+    <div class="file-grid">
+        <div class="file-card">
+            <div class="file-name">&#128196; diagnose-reboots.ps1</div>
+            <div class="file-desc">Основний скрипт діагностики стабільності. Збирає 51 секцію даних з журналів подій Windows, стану обладнання, конфігурації безпеки та здоров'я системи. НЕ змінює систему.</div>
+        </div>
+        <div class="file-card">
+            <div class="file-name">&#128196; diagnose-reboots.bat</div>
+            <div class="file-desc">Файл запуску для diagnose-reboots.ps1. Просто двічі клацніть для запуску.</div>
+        </div>
+        <div class="file-card">
+            <div class="file-name">&#128295; hardware-check.ps1</div>
+            <div class="file-desc">Діагностика обладнання з активними тестами: стрес-тест CPU, тест RAM, тест GPU, тест швидкості диска, перевірка SMART, цілісність системи.</div>
+        </div>
+        <div class="file-card">
+            <div class="file-name">&#128295; hardware-check.bat</div>
+            <div class="file-desc">Файл запуску для hardware-check.ps1. Автоматично запитує права адміністратора.</div>
+        </div>
+        <div class="file-card">
+            <div class="file-name">&#128267; install-powerchute.bat</div>
+            <div class="file-desc">Завантажує та встановлює APC PowerChute Personal Edition для моніторингу UPS (офіційне ПЗ APC).</div>
+        </div>
+        <div class="file-card">
+            <div class="file-name">&#128267; install-apcupsd.bat</div>
+            <div class="file-desc">Інструкція для встановлення apcupsd &mdash; безкоштовна альтернатива PowerChute з відкритим кодом.</div>
+        </div>
+    </div>
+
+    <div class="alert alert-info">
+        <span class="alert-icon">&#128196;</span>
+        <div><strong>Файли звітів:</strong> Звіти зберігаються у тій самій папці, що й скрипти, з іменами типу:<br>
+        <code>diag-report-ІМЯКОМП-ДАТА-ЧАС.txt</code> та <code>hw-check-ІМЯКОМП-ДАТА-ЧАС.txt</code></div>
+    </div>
+</div>
+
+<!-- ==================== 2. REQUIREMENTS ==================== -->
+<div class="section" id="requirements">
+    <h2><span class="section-icon">&#9989;</span> 2. Вимоги для запуску</h2>
+
+    <table>
+        <tr><th>Вимога</th><th>Деталі</th></tr>
+        <tr><td>&#128187; ОС</td><td>Windows 10 / 11 (будь-яка редакція)</td></tr>
+        <tr><td>&#128272; Права адміністратора</td><td><strong>Обов'язково</strong> &mdash; скрипти потребують прав адміністратора для читання журналів подій та даних обладнання</td></tr>
+        <tr><td>&#9881;&#65039; PowerShell</td><td>Версія 5.1+ (вже встановлена у Windows 10/11)</td></tr>
+        <tr><td>&#128190; Місце на диску</td><td>~5 МБ для скриптів + файли звітів</td></tr>
+        <tr><td>&#9201; Час виконання</td><td>diagnose-reboots: ~1-3 хв | hardware-check: ~3-5 хв</td></tr>
+    </table>
+
+    <div class="alert alert-warning">
+        <span class="alert-icon">&#9888;&#65039;</span>
+        <div><strong>Важливо:</strong> Скрипти працюють <strong>тільки на читання</strong> &mdash; вони НЕ змінюють налаштування системи, не встановлюють програми, не змінюють файли. Вони лише збирають інформацію та запускають безпечні тести.</div>
+    </div>
+</div>
+
+<!-- ==================== 3. LAUNCH ==================== -->
+<div class="section" id="launch">
+    <h2><span class="section-icon">&#128640;</span> 3. Як запускати скрипти</h2>
+
+    <h3>&#127312; Спосіб 1: Через .bat файли (найпростіше)</h3>
+    <div class="steps">
+        <div class="step">
+            <div class="step-title">Скопіюйте папку Check на цільовий ПК</div>
+            <div class="step-desc">Скопіюйте всю папку з усіма файлами через USB-флешку, мережеву папку або віддалений доступ (TeamViewer, AnyDesk).</div>
+        </div>
+        <div class="step">
+            <div class="step-title">Запустіть .bat файл від імені адміністратора</div>
+            <div class="step-desc">Правий клік на <code>diagnose-reboots.bat</code> або <code>hardware-check.bat</code> &rarr; <strong>"Запустити від імені адміністратора"</strong>.<br>
+            <code>hardware-check.bat</code> автоматично запитає права адміністратора.</div>
+        </div>
+        <div class="step">
+            <div class="step-title">Дочекайтеся завершення</div>
+            <div class="step-desc">У вікні консолі буде видно прогрес. По завершенні файл звіту з'явиться у тій самій папці.</div>
+        </div>
+        <div class="step">
+            <div class="step-title">Заберіть файл звіту</div>
+            <div class="step-desc">Скопіюйте згенерований <code>.txt</code> файл назад для аналізу.</div>
+        </div>
+    </div>
+
+    <h3>&#127313; Спосіб 2: Через команду PowerShell</h3>
+    <div class="alert alert-info">
+        <span class="alert-icon">&#128161;</span>
+        <div>Якщо не можете використати .bat файли, відкрийте <strong>PowerShell від імені адміністратора</strong> і виконайте:</div>
+    </div>
+    <pre><span class="comment"># Діагностика стабільності (51 секція)</span>
+<span class="cmd">powershell</span> <span class="flag">-ExecutionPolicy Bypass</span> <span class="flag">-File</span> <span class="path">"D:\Check\diagnose-reboots.ps1"</span>
+
+<span class="comment"># Перевірка обладнання з тестами</span>
+<span class="cmd">powershell</span> <span class="flag">-ExecutionPolicy Bypass</span> <span class="flag">-File</span> <span class="path">"D:\Check\hardware-check.ps1"</span></pre>
+
+    <h3>&#127314; Спосіб 3: Віддалене виконання через TeamViewer / AnyDesk</h3>
+    <div class="steps">
+        <div class="step">
+            <div class="step-title">Підключіться до віддаленого ПК</div>
+            <div class="step-desc">Через TeamViewer, AnyDesk або Windows Remote Desktop.</div>
+        </div>
+        <div class="step">
+            <div class="step-title">Перенесіть файли на віддалений ПК</div>
+            <div class="step-desc">Використовуйте функцію передачі файлів у TeamViewer/AnyDesk.</div>
+        </div>
+        <div class="step">
+            <div class="step-title">Запустіть .bat або команду PowerShell на віддаленому ПК</div>
+            <div class="step-desc">Переконайтеся, що запускаєте з правами адміністратора.</div>
+        </div>
+        <div class="step">
+            <div class="step-title">Перенесіть файл звіту назад</div>
+            <div class="step-desc">Скопіюйте згенерований .txt звіт на свій ПК для аналізу.</div>
+        </div>
+    </div>
+</div>
+
+<!-- ==================== 4. STABILITY REPORT SECTIONS ==================== -->
+<div class="section" id="diag-sections">
+    <h2><span class="section-icon">&#128200;</span> 4. Секції звіту стабільності (diagnose-reboots.ps1)</h2>
+    <p style="color: var(--text-dim); margin-bottom: 15px;">Звіт містить 51 секцію. Ось що кожна показує та на що звертати увагу:</p>
+
+    <!-- Group: System Info -->
+    <h3>&#128421;&#65039; Інформація про систему (Секції 1-4)</h3>
+    <div class="ref-grid">
+        <div class="ref-item">
+            <span class="ref-num">1</span>
+            <div class="ref-title">Інформація про систему</div>
+            <div class="ref-desc">Модель ПК, версія ОС, обсяг RAM, версія BIOS, час роботи. <br>&#128308; Увага: старий BIOS, застаріла збірка ОС, дуже довгий uptime</div>
+        </div>
+        <div class="ref-item">
+            <span class="ref-num">2</span>
+            <div class="ref-title">CPU / GPU / Материнська плата</div>
+            <div class="ref-desc">Модель процесора, частота, навантаження, версія драйвера GPU. <br>&#128308; Увага: навантаження CPU 100%, старий драйвер GPU, аномалії напруги</div>
+        </div>
+        <div class="ref-item">
+            <span class="ref-num">3</span>
+            <div class="ref-title">Оперативна пам'ять (RAM)</div>
+            <div class="ref-desc">Загальний/використаний обсяг RAM, файл підкачки, слоти модулів. <br>&#128308; Увага: використання >90%, відсутні модулі, різні швидкості</div>
+        </div>
+        <div class="ref-item">
+            <span class="ref-num">4</span>
+            <div class="ref-title">Здоров'я диска та SMART</div>
+            <div class="ref-desc">Модель диска, атрибути SMART, температура, години роботи, помилки. <br>&#128308; Увага: ReadErrors>0, температура>50&deg;C, PowerOn>40000 год, знос SSD>90%</div>
+        </div>
+    </div>
+
+    <!-- Group: Stability Events -->
+    <h3>&#128165; Події стабільності (Секції 5-12)</h3>
+    <div class="ref-grid">
+        <div class="ref-item">
+            <span class="ref-num">5</span>
+            <div class="ref-title">Несподівані перезавантаження (KP41)</div>
+            <div class="ref-desc">Kernel-Power Event 41 &mdash; раптова втрата живлення / аварійні перезавантаження. <br>&#128308; <strong>Найважливіша секція!</strong> Будь-які події тут = нестабільність. Зверніть увагу на BugcheckCode та час.</div>
+        </div>
+        <div class="ref-item">
+            <span class="ref-num">6</span>
+            <div class="ref-title">BSOD / Сині екрани</div>
+            <div class="ref-desc">Події синього екрану смерті та файли мінідампу. <br>&#128308; Увага: коди BugCheck, частота, пов'язані драйвери</div>
+        </div>
+        <div class="ref-item">
+            <span class="ref-num">7</span>
+            <div class="ref-title">Апаратні помилки WHEA</div>
+            <div class="ref-desc">Windows Hardware Error Architecture &mdash; апаратні збої CPU, RAM, PCIe. <br>&#128308; Будь-яка помилка WHEA = реальна апаратна проблема (CPU/RAM/материнська плата)</div>
+        </div>
+        <div class="ref-item">
+            <span class="ref-num">8</span>
+            <div class="ref-title">Критичні системні події</div>
+            <div class="ref-desc">Усі події рівня Critical із системного журналу. <br>&#128308; Увага: джерела подій та їх частота</div>
+        </div>
+        <div class="ref-item">
+            <span class="ref-num">9</span>
+            <div class="ref-title">Системні помилки (30 днів)</div>
+            <div class="ref-desc">Помилки рівня Error із системного журналу, згруповані за джерелом. <br>&#128309; Зазвичай: Service Control Manager, DCOM &mdash; часто нешкідливі</div>
+        </div>
+        <div class="ref-item">
+            <span class="ref-num">10</span>
+            <div class="ref-title">Падіння додатків</div>
+            <div class="ref-desc">Додатки, що аварійно завершились (Application Error). <br>&#128309; Перевірте які програми падають і як часто. Рідкісні падіння = нормально</div>
+        </div>
+        <div class="ref-item">
+            <span class="ref-num">11</span>
+            <div class="ref-title">Зависання додатків</div>
+            <div class="ref-desc">Додатки, що зависли / перестали відповідати. <br>&#128309; Часті зависання одного додатку = проблема з цим додатком</div>
+        </div>
+        <div class="ref-item">
+            <span class="ref-num">12</span>
+            <div class="ref-title">Температура / Живлення / Тротлінг</div>
+            <div class="ref-desc">Тротлінг CPU, управління живленням, термальні події. <br>&#128308; Увага: події тротлінгу = перегрів. Подія #55 при завантаженні &mdash; це нормально.</div>
+        </div>
+    </div>
+
+    <!-- Group: Power & Battery -->
+    <h3>&#128267; Живлення та батарея (Секції 13-15)</h3>
+    <div class="ref-grid">
+        <div class="ref-item">
+            <span class="ref-num">13</span>
+            <div class="ref-title">Здоров'я батареї</div>
+            <div class="ref-desc">Стан батареї ноутбука, проектна vs поточна ємність. <br>&#128308; Увага: ємність нижче 50% від проектної = потрібна заміна батареї</div>
+        </div>
+        <div class="ref-item">
+            <span class="ref-num">14</span>
+            <div class="ref-title">Схема живлення</div>
+            <div class="ref-desc">Активна схема живлення, сплячий режим, швидкий запуск. <br>&#128309; Інфо: швидкий запуск іноді може спричиняти проблеми після оновлень</div>
+        </div>
+        <div class="ref-item">
+            <span class="ref-num">15</span>
+            <div class="ref-title">Історія сну / пробудження</div>
+            <div class="ref-desc">Коли ПК входив у сплячий режим та прокидався, що спричинило пробудження. <br>&#128308; Увага: несподівані джерела пробудження (мережевий адаптер, задачі)</div>
+        </div>
+    </div>
+
+    <!-- Group: Drivers & Hardware -->
+    <h3>&#9881;&#65039; Драйвери та мережа (Секції 16-17)</h3>
+    <div class="ref-grid">
+        <div class="ref-item">
+            <span class="ref-num">16</span>
+            <div class="ref-title">Проблеми з драйверами</div>
+            <div class="ref-desc">Помилки завантаження драйверів, проблемні пристрої, версії драйверів. <br>&#128308; Увага: будь-які "проблемні пристрої", дуже старі драйвери (>5 років)</div>
+        </div>
+        <div class="ref-item">
+            <span class="ref-num">17</span>
+            <div class="ref-title">Мережеві адаптери</div>
+            <div class="ref-desc">Стан мережевих адаптерів, швидкості, MAC-адреси, помилки NDIS. <br>&#128309; Увага: відключені адаптери (може бути нормально), помилки NDIS</div>
+        </div>
+    </div>
+
+    <!-- Group: Windows Config -->
+    <h3>&#128736; Конфігурація Windows (Секції 18-24)</h3>
+    <div class="ref-grid">
+        <div class="ref-item">
+            <span class="ref-num">18</span>
+            <div class="ref-title">Оновлення Windows</div>
+            <div class="ref-desc">Останні оновлення та статус очікування перезавантаження. <br>&#128308; Увага: служба оновлень вимкнена, очікується перезавантаження, дуже старе останнє оновлення</div>
+        </div>
+        <div class="ref-item">
+            <span class="ref-num">19</span>
+            <div class="ref-title">Програми автозапуску</div>
+            <div class="ref-desc">Програми, що автоматично запускаються з Windows. <br>&#128309; Увага: підозрілі записи, забагато програм у автозапуску</div>
+        </div>
+        <div class="ref-item">
+            <span class="ref-num">20</span>
+            <div class="ref-title">Критичні служби</div>
+            <div class="ref-desc">Стан важливих служб Windows. <br>&#128308; Увага: зупинені служби, які мають працювати (Update, Defender, BITS, Time)</div>
+        </div>
+        <div class="ref-item">
+            <span class="ref-num">21</span>
+            <div class="ref-title">Заплановані завдання</div>
+            <div class="ref-desc">Завдання, пов'язані з перезавантаженням. <br>&#128309; Інфо: показує чи може Windows автоматично перезавантажити ПК для оновлень</div>
+        </div>
+        <div class="ref-item">
+            <span class="ref-num">22</span>
+            <div class="ref-title">Стан антивірусу</div>
+            <div class="ref-desc">Який антивірус активний та його стан. <br>&#128308; Увага: "Disabled" = ПК незахищений</div>
+        </div>
+        <div class="ref-item">
+            <span class="ref-num">23</span>
+            <div class="ref-title">Нещодавно встановлене ПЗ</div>
+            <div class="ref-desc">Програми, встановлені за останні 30 днів. <br>&#128309; Увага: порівняйте з моментом початку проблем</div>
+        </div>
+        <div class="ref-item">
+            <span class="ref-num">24</span>
+            <div class="ref-title">Цілісність системних файлів</div>
+            <div class="ref-desc">Аналіз журналу SFC на пошкоджені системні файли. <br>&#128308; Увага: індикатори пошкодження ("corruption")</div>
+        </div>
+    </div>
+
+    <!-- Group: History & Logs -->
+    <h3>&#128203; Історія та журнали (Секції 25-29)</h3>
+    <div class="ref-grid">
+        <div class="ref-item">
+            <span class="ref-num">25</span>
+            <div class="ref-title">Історія надійності</div>
+            <div class="ref-desc">Події Windows Reliability Monitor (встановлення, помилки, падіння). <br>&#128309; Огляд останніх змін у системі</div>
+        </div>
+        <div class="ref-item">
+            <span class="ref-num">26</span>
+            <div class="ref-title">Помилки USB пристроїв</div>
+            <div class="ref-desc">Помилки USB контролера та пристроїв. <br>&#128308; Увага: часті помилки USB можуть вказувати на несправні порти або пристрої</div>
+        </div>
+        <div class="ref-item">
+            <span class="ref-num">27</span>
+            <div class="ref-title">Здоров'я журналів подій</div>
+            <div class="ref-desc">Розмір та кількість записів у журналах подій. <br>&#128309; Увага: дуже малі журнали можуть означати, що їх очистили (підозріло)</div>
+        </div>
+        <div class="ref-item">
+            <span class="ref-num">28</span>
+            <div class="ref-title">Продуктивність завантаження</div>
+            <div class="ref-desc">Час завантаження та події вимкнення. <br>&#128309; Увага: що ініціювало вимкнення (користувач, система, mdsched тощо)</div>
+        </div>
+        <div class="ref-item">
+            <span class="ref-num">29</span>
+            <div class="ref-title">Топ процесів (пам'ять)</div>
+            <div class="ref-desc">Поточні процеси, відсортовані за використанням RAM. <br>&#128309; Увага: незвичайні процеси, дуже високе використання пам'яті</div>
+        </div>
+    </div>
+
+    <!-- Group: Security -->
+    <h3>&#128274; Безпека (Секції 30-33)</h3>
+    <div class="ref-grid">
+        <div class="ref-item">
+            <span class="ref-num">30</span>
+            <div class="ref-title">Невдалі входи та підозрілі події</div>
+            <div class="ref-desc">Невдалі спроби входу та успішні входи. <br>&#128308; Увага: багато невдалих входів = спроба підбору пароля</div>
+        </div>
+        <div class="ref-item">
+            <span class="ref-num">31</span>
+            <div class="ref-title">Виявлення Windows Defender</div>
+            <div class="ref-desc">Виявлення шкідливого ПЗ за останні 90 днів. <br>&#128308; Увага: будь-які виявлення = розслідуйте! Real-time Protection має бути True</div>
+        </div>
+        <div class="ref-item">
+            <span class="ref-num">32</span>
+            <div class="ref-title">Стан брандмауера</div>
+            <div class="ref-desc">Стан Windows Firewall для всіх профілів. <br>&#128308; Увага: "DISABLED" на будь-якому профілі = ризик безпеки</div>
+        </div>
+        <div class="ref-item">
+            <span class="ref-num">33</span>
+            <div class="ref-title">Стан BitLocker</div>
+            <div class="ref-desc">Стан шифрування дисків. <br>&#128309; Інфо: не обов'язково для домашніх ПК, важливо для ноутбуків із конфіденційними даними</div>
+        </div>
+    </div>
+
+    <!-- Group: Disk & Filesystem -->
+    <h3>&#128190; Диск та файлова система (Секції 34-36)</h3>
+    <div class="ref-grid">
+        <div class="ref-item">
+            <span class="ref-num">34</span>
+            <div class="ref-title">Результати CHKDSK</div>
+            <div class="ref-desc">Результати останньої перевірки диска з журналу подій. <br>&#128308; Увага: "bad clusters", "fix" = пошкодження файлової системи</div>
+        </div>
+        <div class="ref-item">
+            <span class="ref-num">35</span>
+            <div class="ref-title">Помилки NTFS / файлової системи</div>
+            <div class="ref-desc">Помилки NTFS та події менеджера томів. <br>&#128308; Увага: будь-яка помилка NTFS = можлива проблема з диском або живленням</div>
+        </div>
+        <div class="ref-item">
+            <span class="ref-num">36</span>
+            <div class="ref-title">Тайм-аути та помилки дискового I/O</div>
+            <div class="ref-desc">Низькорівневі помилки читання/запису та тайм-аути. <br>&#128308; Увага: помилки I/O = диск виходить з ладу або пошкоджений кабель</div>
+        </div>
+    </div>
+
+    <!-- Group: Hardware Diagnostics -->
+    <h3>&#128296; Діагностика обладнання (Секції 37-40)</h3>
+    <div class="ref-grid">
+        <div class="ref-item">
+            <span class="ref-num">37</span>
+            <div class="ref-title">Результати діагностики пам'яті</div>
+            <div class="ref-desc">Результати Windows Memory Diagnostic (mdsched.exe). <br>&#128308; Увага: "hardware problems detected" = несправна планка RAM</div>
+        </div>
+        <div class="ref-item">
+            <span class="ref-num">38</span>
+            <div class="ref-title">GPU TDR / Падіння драйвера дисплея</div>
+            <div class="ref-desc">Падіння та відновлення драйвера дисплея. <br>&#128308; Увага: часті TDR = перегрів GPU або поганий драйвер</div>
+        </div>
+        <div class="ref-item">
+            <span class="ref-num">39</span>
+            <div class="ref-title">Нещодавно підключені пристрої</div>
+            <div class="ref-desc">Події Plug-and-Play (USB, периферія). <br>&#128309; Інфо: допомагає визначити чи конкретний пристрій спричиняє проблеми</div>
+        </div>
+        <div class="ref-item">
+            <span class="ref-num">40</span>
+            <div class="ref-title">Конфігурація аварійних дампів</div>
+            <div class="ref-desc">Як налаштовані аварійні дампи. <br>&#128309; Увага: авто-перезавантаження УВІМК означає що BSOD спричиняє миттєвий ребут (виглядає як втрата живлення)</div>
+        </div>
+    </div>
+
+    <!-- Group: Network & Connectivity -->
+    <h3>&#127760; Мережа та з'єднання (Секції 41-43)</h3>
+    <div class="ref-grid">
+        <div class="ref-item">
+            <span class="ref-num">41</span>
+            <div class="ref-title">Тест з'єднання</div>
+            <div class="ref-desc">Розв'язання DNS, тест пінгу, відкриті порти. <br>&#128309; Увага: невдалий DNS/пінг = мережева проблема. Відкриті порти для перевірки безпеки</div>
+        </div>
+        <div class="ref-item">
+            <span class="ref-num">42</span>
+            <div class="ref-title">Події Wi-Fi / WLAN</div>
+            <div class="ref-desc">Історія підключень/відключень бездротової мережі. <br>&#128308; Увага: багато відключень = слабкий сигнал або проблема з драйвером</div>
+        </div>
+        <div class="ref-item">
+            <span class="ref-num">43</span>
+            <div class="ref-title">Синхронізація часу</div>
+            <div class="ref-desc">Стан синхронізації часу NTP та помилки. <br>&#128309; Увага: служба часу зупинена = годинник може відставати/поспішати</div>
+        </div>
+    </div>
+
+    <!-- Group: Policies & Config -->
+    <h3>&#128220; Політики та конфігурація (Секції 44-50)</h3>
+    <div class="ref-grid">
+        <div class="ref-item">
+            <span class="ref-num">44</span>
+            <div class="ref-title">Групова політика &mdash; політики перезавантаження</div>
+            <div class="ref-desc">Налаштування GP для авто-перезавантаження після оновлень, активні години. <br>&#128309; Інфо: показує чи може Windows автоматично перезавантажитись для оновлень</div>
+        </div>
+        <div class="ref-item">
+            <span class="ref-num">45</span>
+            <div class="ref-title">Точки відновлення системи</div>
+            <div class="ref-desc">Доступні точки відновлення. <br>&#128308; Увага: 0 точок відновлення = немає можливості відкатити зміни</div>
+        </div>
+        <div class="ref-item">
+            <span class="ref-num">46</span>
+            <div class="ref-title">Встановлені виправлення (Hotfixes)</div>
+            <div class="ref-desc">Перелік встановлених оновлень Windows. <br>&#128308; Увага: дуже старі дати = система давно не оновлювалась</div>
+        </div>
+        <div class="ref-item">
+            <span class="ref-num">47</span>
+            <div class="ref-title">Віртуалізація</div>
+            <div class="ref-desc">Стан Hyper-V, WSL, VBS. <br>&#128309; Інфо: здебільшого інформативно</div>
+        </div>
+        <div class="ref-item">
+            <span class="ref-num">48</span>
+            <div class="ref-title">Лічильники продуктивності</div>
+            <div class="ref-desc">Поточний знімок продуктивності CPU, пам'яті, диска. <br>&#128308; Увага: Disk Busy>100% = вузьке місце диска. Pages/sec дуже високий = навантаження на RAM</div>
+        </div>
+        <div class="ref-item">
+            <span class="ref-num">49</span>
+            <div class="ref-title">Кількість дескрипторів / потоків</div>
+            <div class="ref-desc">Топ процесів за кількістю дескрипторів та потоків. <br>&#128309; Увага: дуже багато дескрипторів (>10000) = можливий витік</div>
+        </div>
+        <div class="ref-item">
+            <span class="ref-num">50</span>
+            <div class="ref-title">Помилки DCOM / RPC / WMI</div>
+            <div class="ref-desc">Помилки міжпроцесної комунікації. <br>&#128309; Зазвичай нешкідливі, типові для багатьох систем</div>
+        </div>
+    </div>
+
+    <!-- Group: UPS -->
+    <h3>&#128267; Діагностика UPS (Секція 51)</h3>
+    <div class="ref-grid">
+        <div class="ref-item">
+            <span class="ref-num">51</span>
+            <div class="ref-title">UPS / Джерело безперебійного живлення</div>
+            <div class="ref-desc">Події живлення UPS, стан батареї, дані ПЗ APC, виявлення USB/HID. <br>&#128308; Увага: PowerOnline=False при підключеному UPS = USB кабель не працює. Часті переходи вимкнення = можливі проблеми з живленням</div>
+        </div>
+    </div>
+</div>
+
+<!-- ==================== 5. HARDWARE CHECK SECTIONS ==================== -->
+<div class="section" id="hw-sections">
+    <h2><span class="section-icon">&#128295;</span> 5. Секції перевірки обладнання (hardware-check.ps1)</h2>
+
+    <div class="ref-grid">
+        <div class="ref-item">
+            <span class="ref-num">1</span>
+            <div class="ref-title">Огляд системи</div>
+            <div class="ref-desc">Модель ПК, ОС, RAM, BIOS, права адміна, час роботи</div>
+        </div>
+        <div class="ref-item">
+            <span class="ref-num">2</span>
+            <div class="ref-title">Детальна інформація CPU</div>
+            <div class="ref-desc">Модель, ядра, потоки, частота, кеш, функції</div>
+        </div>
+        <div class="ref-item">
+            <span class="ref-num">3</span>
+            <div class="ref-title">Стрес-тест CPU</div>
+            <div class="ref-desc">Запускає математичні обчислення на всіх ядрах протягом ~15 секунд. Тестує стабільність CPU під навантаженням. <br>&#128308; Увага: дуже мала кількість операцій або помилки = нестабільність CPU</div>
+        </div>
+        <div class="ref-item">
+            <span class="ref-num">4</span>
+            <div class="ref-title">Детальна інформація RAM</div>
+            <div class="ref-desc">Деталі модулів: розмір, тип, швидкість, виробник, слот</div>
+        </div>
+        <div class="ref-item">
+            <span class="ref-num">5</span>
+            <div class="ref-title">Тест розподілу RAM</div>
+            <div class="ref-desc">Виділяє ~500МБ, записує патерни (0xAA/0x55), перевіряє цілісність даних. <br>&#128308; Увага: "MISMATCH" або помилки = несправна RAM</div>
+        </div>
+        <div class="ref-item">
+            <span class="ref-num">6</span>
+            <div class="ref-title">Детальна інформація GPU</div>
+            <div class="ref-desc">Модель, версія драйвера, VRAM, статус</div>
+        </div>
+        <div class="ref-item">
+            <span class="ref-num">7</span>
+            <div class="ref-title">Тест рендерингу GPU</div>
+            <div class="ref-desc">Малює фігури через GDI+ (System.Drawing). Тестує базовий рендеринг GPU. <br>&#128308; Увага: помилки = проблема з GPU або драйвером</div>
+        </div>
+        <div class="ref-item">
+            <span class="ref-num">8</span>
+            <div class="ref-title">SMART та здоров'я диска</div>
+            <div class="ref-desc">Дані SMART: температура, години роботи, помилки, знос SSD</div>
+        </div>
+        <div class="ref-item">
+            <span class="ref-num">9</span>
+            <div class="ref-title">Тест швидкості диска</div>
+            <div class="ref-desc">Послідовна швидкість читання/запису та випадковий тест 4K IOPS. <br>
+            Типові швидкості: HDD ~80-150 МБ/с, SATA SSD ~400-550 МБ/с, NVMe ~1500-3500 МБ/с</div>
+        </div>
+        <div class="ref-item">
+            <span class="ref-num">10</span>
+            <div class="ref-title">Цілісність диска (DISM)</div>
+            <div class="ref-desc">Перевірка цілісності сховища компонентів DISM. <br>&#128308; Увага: "corruption was detected" = запустіть відновлення DISM</div>
+        </div>
+        <div class="ref-item">
+            <span class="ref-num">11</span>
+            <div class="ref-title">Інформація про мережу</div>
+            <div class="ref-desc">Адаптери, IP конфігурація, тест з'єднання</div>
+        </div>
+        <div class="ref-item">
+            <span class="ref-num">12</span>
+            <div class="ref-title">Периферія та пристрої</div>
+            <div class="ref-desc">PnP пристрої, проблемні пристрої з кодами помилок</div>
+        </div>
+        <div class="ref-item">
+            <span class="ref-num">13</span>
+            <div class="ref-title">Цілісність системних файлів</div>
+            <div class="ref-desc">Перевірка CBS.log для результатів SFC. <br>&#128308; Увага: "cannot repair" = пошкоджені системні файли</div>
+        </div>
+        <div class="ref-item">
+            <span class="ref-num">14</span>
+            <div class="ref-title">Активація Windows</div>
+            <div class="ref-desc">Стан ліцензії та активації</div>
+        </div>
+        <div class="ref-item">
+            <span class="ref-num">15</span>
+            <div class="ref-title">Зведення драйверів</div>
+            <div class="ref-desc">Усі завантажені драйвери з датами. <br>&#128308; Увага: драйвери старші за 5 років</div>
+        </div>
+        <div class="ref-item">
+            <span class="ref-num">16</span>
+            <div class="ref-title">Огляд безпеки</div>
+            <div class="ref-desc">Стан Defender, Firewall, UAC, BitLocker. <br>&#128308; Увага: будь-яке "OFF" / "Disabled" = ризик безпеки</div>
+        </div>
+        <div class="ref-item">
+            <span class="ref-num">17</span>
+            <div class="ref-title">Підсумок результатів</div>
+            <div class="ref-desc">Загальний підсумок з позначками пройдено/не пройдено для кожного компонента</div>
+        </div>
+    </div>
+</div>
+
+<!-- ==================== 6. HOW TO ANALYZE ==================== -->
+<div class="section" id="analysis">
+    <h2><span class="section-icon">&#128269;</span> 6. Як аналізувати звіти</h2>
+
+    <h3>Покрокова інструкція з аналізу</h3>
+    <div class="steps">
+        <div class="step">
+            <div class="step-title">Почніть з ПІДСУМКУ (SUMMARY) внизу звіту</div>
+            <div class="step-desc">Секція підсумку перелічує знайдені критичні проблеми та загальні рекомендації. Якщо написано "No critical issues" &mdash; система загалом стабільна.</div>
+        </div>
+        <div class="step">
+            <div class="step-title">Перевірте секцію 5: Несподівані перезавантаження</div>
+            <div class="step-desc">Це <strong>найважливіша</strong> секція для діагностики нестабільності. Якщо є події, зверніть увагу на кількість, часові мітки та значення BugcheckCode.</div>
+        </div>
+        <div class="step">
+            <div class="step-title">Перевірте секції 6 та 7: BSOD та WHEA</div>
+            <div class="step-desc">BSOD = збій програми/драйвера. WHEA = реальна апаратна несправність. Помилки WHEA більш серйозні.</div>
+        </div>
+        <div class="step">
+            <div class="step-title">Перевірте секцію 4: SMART диска</div>
+            <div class="step-desc">Шукайте ReadErrors, WriteErrors, високу температуру, знос SSD. Диск з помилками &mdash; це бомба сповільненої дії.</div>
+        </div>
+        <div class="step">
+            <div class="step-title">Перевірте секції 22, 31, 32: Стан безпеки</div>
+            <div class="step-desc">Вимкнений Defender/Firewall = критична вразливість. Це потрібно виправити негайно.</div>
+        </div>
+        <div class="step">
+            <div class="step-title">Перевірте секцію 37: Діагностика пам'яті</div>
+            <div class="step-desc">Якщо mdsched.exe було запущено, результати з'являться тут. "Hardware problems detected" = несправна RAM.</div>
+        </div>
+        <div class="step">
+            <div class="step-title">Порівняйте часові мітки</div>
+            <div class="step-desc">Зіставте час перезавантажень (секція 5) з іншими подіями. Чи відмовив драйвер перед перезавантаженням? Чи була термальна подія? Помилка диска? Подія живлення?</div>
+        </div>
+    </div>
+
+    <h3>&#128204; Ключові індикатори для пошуку</h3>
+    <table>
+        <tr><th>Індикатор</th><th>Де шукати</th><th>Що це означає</th></tr>
+        <tr>
+            <td><code>BugcheckCode = 0</code></td>
+            <td>Секція 5</td>
+            <td>Втрата живлення (несправність БЖ, відключення електрики, UPS вимкнув). Не програмний збій.</td>
+        </tr>
+        <tr>
+            <td><code>BugcheckCode &ne; 0</code></td>
+            <td>Секція 5</td>
+            <td>Програмний/драйверний BSOD збій. Знайдіть код для визначення конкретної причини.</td>
+        </tr>
+        <tr>
+            <td>Помилки WHEA</td>
+            <td>Секція 7</td>
+            <td>Реальна апаратна несправність &mdash; CPU, RAM або PCIe пристрій. Тестуйте RAM через memtest86.</td>
+        </tr>
+        <tr>
+            <td><code>ReadErrors &gt; 0</code></td>
+            <td>Секція 4</td>
+            <td>Деградація поверхні диска. Зробіть резервну копію, плануйте заміну.</td>
+        </tr>
+        <tr>
+            <td><code>PowerOn &gt; 40000 год</code></td>
+            <td>Секція 4</td>
+            <td>HDD дуже старий (~5+ років безперервної роботи). Підвищений ризик відмови.</td>
+        </tr>
+        <tr>
+            <td><code>Знос SSD &gt; 90%</code></td>
+            <td>Секція 4</td>
+            <td>SSD наближається до кінця ресурсу. Замініть найближчим часом.</td>
+        </tr>
+        <tr>
+            <td><code>Температура &gt; 50&deg;C</code></td>
+            <td>Секція 4, 12</td>
+            <td>Перегрів. Очистіть від пилу, перевірте вентилятори, замініть термопасту.</td>
+        </tr>
+        <tr>
+            <td>Defender: Disabled</td>
+            <td>Секція 22, 31</td>
+            <td>Немає антивірусного захисту. Критичний ризик безпеки.</td>
+        </tr>
+        <tr>
+            <td>Firewall: False</td>
+            <td>Секція 32</td>
+            <td>Немає брандмауера. ПК відкритий для мережевих атак.</td>
+        </tr>
+        <tr>
+            <td>Прапорець DIRTY тома</td>
+            <td>Секція 34</td>
+            <td>Файлова система потребує відновлення. Запустіть <code>chkdsk /f</code></td>
+        </tr>
+        <tr>
+            <td><code>Pending Reboot</code></td>
+            <td>Секція 18</td>
+            <td>Система потребує перезавантаження для завершення встановлення/оновлення.</td>
+        </tr>
+        <tr>
+            <td>Однаковий час перезавантажень</td>
+            <td>Секція 5</td>
+            <td>Якщо ребути відбуваються у подібний час щодня &mdash; перевірте заплановані завдання, розклад живлення, таймер UPS.</td>
+        </tr>
+    </table>
+</div>
+
+<!-- ==================== 7. SEVERITY LEVELS ==================== -->
+<div class="section" id="severity">
+    <h2><span class="section-icon">&#128680;</span> 7. Рівні критичності</h2>
+
+    <table>
+        <tr>
+            <th>Рівень</th>
+            <th>Маркери у звіті</th>
+            <th>Значення</th>
+            <th>Дії</th>
+        </tr>
+        <tr>
+            <td><span class="priority-badge priority-critical">КРИТИЧНИЙ</span></td>
+            <td><code>[!!!]</code></td>
+            <td>Негайна загроза: апаратна несправність, безпека вимкнена, ризик втрати даних</td>
+            <td>Виправити негайно</td>
+        </tr>
+        <tr>
+            <td><span class="priority-badge priority-high">ВИСОКИЙ</span></td>
+            <td><code>[!]</code></td>
+            <td>Значна проблема: вимкнені служби, помилки диска, старі драйвери</td>
+            <td>Виправити протягом кількох днів</td>
+        </tr>
+        <tr>
+            <td><span class="priority-badge priority-medium">СЕРЕДНІЙ</span></td>
+            <td><code>[Warning]</code></td>
+            <td>Помітно: старе обладнання, незначні помилки, застаріле ПЗ</td>
+            <td>Заплануйте виправлення</td>
+        </tr>
+        <tr>
+            <td><span class="priority-badge priority-low">ІНФО</span></td>
+            <td>Звичайний текст</td>
+            <td>Інформаційні дані, дій не потрібно</td>
+            <td>Без дій</td>
+        </tr>
+    </table>
+
+    <div class="alert alert-info">
+        <span class="alert-icon">&#128161;</span>
+        <div><strong>Порада:</strong> Шукайте у файлі звіту <code>[!!!]</code> та <code>[!]</code> щоб швидко знайти всі проблеми. Використовуйте Ctrl+F у будь-якому текстовому редакторі.</div>
+    </div>
+</div>
+
+<!-- ==================== 8. COMMON ISSUES ==================== -->
+<div class="section" id="common-issues">
+    <h2><span class="section-icon">&#128030;</span> 8. Типові проблеми та рішення</h2>
+
+    <details>
+        <summary>&#128165; ПК перезавантажується несподівано (Kernel-Power 41)</summary>
+        <div>
+            <h4>Діагностика за BugcheckCode:</h4>
+            <table>
+                <tr><th>BugcheckCode</th><th>Причина</th><th>Рішення</th></tr>
+                <tr><td><code>0 (0x0)</code></td><td>Втрата живлення &mdash; БЖ, розетка, UPS або кнопка живлення</td><td>Замініть БЖ, перевірте розетку, перевірте батарею UPS, спробуйте інший кабель живлення</td></tr>
+                <tr><td><code>239 (0xEF)</code></td><td>Критичний процес завершився</td><td>Запустіть <code>sfc /scannow</code>, перевірте диск, проскануйте на віруси</td></tr>
+                <tr><td><code>209 (0xD1)</code></td><td>Driver IRQL not less or equal</td><td>Оновіть/відкатіть драйвери, особливо мережевий та GPU</td></tr>
+                <tr><td><code>26 (0x1A)</code></td><td>Помилка управління пам'яттю</td><td>Запустіть mdsched.exe, тестуйте RAM через memtest86+, спробуйте по одній планці</td></tr>
+                <tr><td><code>80 (0x50)</code></td><td>Page fault in non-paged area</td><td>Тестуйте RAM, перевірте диск, оновіть драйвери</td></tr>
+                <tr><td><code>124 (0x7C)</code></td><td>WHEA uncorrectable error</td><td>Тестуйте RAM, перевірте температуру CPU, може знадобитися заміна материнської плати</td></tr>
+            </table>
+
+            <h4>За закономірностями:</h4>
+            <table>
+                <tr><th>Закономірність</th><th>Ймовірна причина</th></tr>
+                <tr><td>Завжди в один і той самий час доби</td><td>Запланована задача, таймер UPS, розклад живлення</td></tr>
+                <tr><td>Тільки під великим навантаженням (ігри, рендеринг)</td><td>Перегрів або слабкий БЖ</td></tr>
+                <tr><td>Випадково, у будь-який час</td><td>Несправний БЖ або RAM</td></tr>
+                <tr><td>Тільки під час певної програми</td><td>Ця програма або її драйвер падає</td></tr>
+                <tr><td>Після оновлення Windows</td><td>Погане оновлення, відкатіть</td></tr>
+            </table>
+        </div>
+    </details>
+
+    <details>
+        <summary>&#128293; ПК перегрівається</summary>
+        <div>
+            <h4>Ознаки у звіті:</h4>
+            <ul>
+                <li>Секція 12: події термального тротлінгу</li>
+                <li>Секція 4: температура диска &gt; 50&deg;C</li>
+                <li>hw-check тест CPU: дуже низькі результати через тротлінг</li>
+            </ul>
+            <h4>Рішення:</h4>
+            <ul>
+                <li>&#129529; Очистіть пил з вентиляторів та радіаторів (стисненим повітрям)</li>
+                <li>&#127777;&#65039; Замініть термопасту на CPU (якщо старше 3 років)</li>
+                <li>&#127744; Забезпечте хорошу вентиляцію &mdash; не блокуйте отвори</li>
+                <li>&#128187; Для ноутбуків: використовуйте охолоджувальну підставку</li>
+                <li>&#9881;&#65039; Перевірте що всі вентилятори обертаються</li>
+            </ul>
+        </div>
+    </details>
+
+    <details>
+        <summary>&#128190; Проблеми з диском (повільний, помилки, клацання)</summary>
+        <div>
+            <h4>Індикатори SMART для спостереження:</h4>
+            <table>
+                <tr><th>Параметр</th><th>Порогове значення</th><th>Дії</th></tr>
+                <tr><td>ReadErrors</td><td>&gt; 0</td><td>Негайно зробіть резервну копію, плануйте заміну</td></tr>
+                <tr><td>WriteErrors</td><td>&gt; 0</td><td>Негайно зробіть резервну копію, замініть якнайшвидше</td></tr>
+                <tr><td>Години роботи (HDD)</td><td>&gt; 40 000</td><td>Плануйте заміну, регулярні бекапи</td></tr>
+                <tr><td>Температура</td><td>&gt; 50&deg;C</td><td>Покращте охолодження</td></tr>
+                <tr><td>Знос SSD</td><td>&gt; 90%</td><td>Замініть SSD</td></tr>
+                <tr><td>Цикли Start/Stop</td><td>&gt; 50 000</td><td>Механізм диска зношується</td></tr>
+            </table>
+            <h4>Швидкі виправлення:</h4>
+            <pre><span class="comment"># Перевірка та відновлення файлової системи</span>
+<span class="cmd">chkdsk C: /f</span>    <span class="comment"># Виправити помилки (потрібен перезапуск)</span>
+<span class="cmd">chkdsk C: /r</span>    <span class="comment"># Виправити + відновити пошкоджені сектори (займає години)</span>
+
+<span class="comment"># Найкраще оновлення: замінити HDD на SSD</span>
+<span class="comment"># Клонуйте через безкоштовний Macrium Reflect або Samsung Migration</span></pre>
+        </div>
+    </details>
+
+    <details>
+        <summary>&#128275; Проблеми безпеки (Defender/Firewall вимкнені)</summary>
+        <div>
+            <h4>Команди для виправлення (запустіть PowerShell від адміністратора):</h4>
+            <pre><span class="comment"># Увімкнути захист Windows Defender у реальному часі</span>
+<span class="cmd">Set-MpPreference</span> <span class="flag">-DisableRealtimeMonitoring</span> <span class="path">$false</span>
+
+<span class="comment"># Увімкнути брандмауер на всіх профілях</span>
+<span class="cmd">Set-NetFirewallProfile</span> <span class="flag">-All -Enabled</span> <span class="path">True</span>
+
+<span class="comment"># Увімкнути службу Windows Update</span>
+<span class="cmd">Set-Service</span> <span class="flag">wuauserv -StartupType</span> <span class="path">Automatic</span>
+<span class="cmd">Start-Service</span> <span class="path">wuauserv</span>
+
+<span class="comment"># Повне сканування на віруси</span>
+<span class="cmd">Start-MpScan</span> <span class="flag">-ScanType</span> <span class="path">FullScan</span>
+
+<span class="comment"># Увімкнути UAC (потрібен перезапуск)</span>
+<span class="cmd">reg add</span> <span class="path">HKLM\SOFTWARE\Microsoft\Windows\CurrentVersion\Policies\System</span> <span class="flag">/v EnableLUA /t REG_DWORD /d 1 /f</span></pre>
+        </div>
+    </details>
+
+    <details>
+        <summary>&#128039; Проблеми з оперативною пам'яттю (RAM)</summary>
+        <div>
+            <h4>Кроки діагностики:</h4>
+            <ol>
+                <li>Запустіть <code>mdsched.exe</code> &mdash; вбудована діагностика пам'яті Windows</li>
+                <li>Перевірте секцію 37 звіту на результати після перезавантаження</li>
+                <li>Якщо знайдені помилки: протестуйте через <strong>memtest86+</strong> (завантаження з USB) для ретельної перевірки</li>
+                <li>Тестуйте кожну планку RAM окремо (вийміть одну, протестуйте, поміняйте)</li>
+                <li>Спробуйте різні слоти RAM</li>
+            </ol>
+            <h4>Ознаки несправної RAM:</h4>
+            <ul>
+                <li>Випадкові BSOD з різними кодами</li>
+                <li>Помилки WHEA у секції 7</li>
+                <li>Падіння різних програм без закономірності</li>
+                <li>BugcheckCode 0x1A (Memory Management)</li>
+                <li>Тест RAM у hw-check показує "MISMATCH"</li>
+            </ul>
+        </div>
+    </details>
+
+    <details>
+        <summary>&#9889; Несправність блоку живлення (БЖ)</summary>
+        <div>
+            <h4>Ознаки у звіті:</h4>
+            <ul>
+                <li>Секція 5: кілька подій KP41 з <code>BugcheckCode = 0</code></li>
+                <li>Секція 7: немає помилок WHEA (чиста втрата живлення, не апаратний збій)</li>
+                <li>Секція 35: помилки NTFS після раптового вимкнення</li>
+                <li>Закономірність часу: часто під навантаженням або вранці (холодний БЖ)</li>
+            </ul>
+            <h4>Рішення:</h4>
+            <ul>
+                <li>Протестуйте з іншим справним БЖ</li>
+                <li>Перевірте всі кабелі живлення та з'єднання</li>
+                <li>Використовуйте UPS для чистого живлення</li>
+                <li>Перевірте конденсатори БЖ на здуття (візуальний огляд)</li>
+                <li>Вік БЖ &gt; 5 років = розгляньте заміну</li>
+            </ul>
+        </div>
+    </details>
+
+    <details>
+        <summary>&#128338; Проблеми з оновленнями Windows</summary>
+        <div>
+            <h4>Якщо служба оновлень вимкнена:</h4>
+            <pre><span class="comment"># Увімкнути та запустити Windows Update</span>
+<span class="cmd">Set-Service</span> <span class="flag">wuauserv -StartupType</span> <span class="path">Automatic</span>
+<span class="cmd">Start-Service</span> <span class="path">wuauserv</span>
+
+<span class="comment"># Також увімкнути BITS (потрібен для завантажень)</span>
+<span class="cmd">Set-Service</span> <span class="flag">BITS -StartupType</span> <span class="path">Automatic</span>
+<span class="cmd">Start-Service</span> <span class="path">BITS</span>
+
+<span class="comment"># Примусово перевірити оновлення</span>
+<span class="cmd">UsoClient</span> <span class="path">StartScan</span></pre>
+
+            <h4>Якщо оновлення не встановлюються:</h4>
+            <pre><span class="comment"># Відновити компоненти Windows Update</span>
+<span class="cmd">DISM</span> <span class="flag">/Online /Cleanup-Image /RestoreHealth</span>
+<span class="cmd">sfc</span> <span class="flag">/scannow</span>
+
+<span class="comment"># Скинути компоненти Windows Update</span>
+<span class="cmd">net stop</span> <span class="path">wuauserv</span>
+<span class="cmd">net stop</span> <span class="path">bits</span>
+<span class="cmd">ren</span> <span class="path">C:\Windows\SoftwareDistribution</span> <span class="path">SoftwareDistribution.old</span>
+<span class="cmd">net start</span> <span class="path">wuauserv</span>
+<span class="cmd">net start</span> <span class="path">bits</span></pre>
+        </div>
+    </details>
+
+    <details>
+        <summary>&#127916; Падіння GPU / драйвера дисплея (TDR)</summary>
+        <div>
+            <h4>Ознаки:</h4>
+            <ul>
+                <li>Секція 38: події падіння/відновлення драйвера дисплея</li>
+                <li>Екран на мить чорніє, потім відновлюється</li>
+                <li>"Display driver stopped responding and has recovered"</li>
+            </ul>
+            <h4>Рішення:</h4>
+            <ol>
+                <li>Оновіть драйвер GPU з сайту виробника (NVIDIA/AMD/Intel)</li>
+                <li>Чиста установка драйвера через DDU (Display Driver Uninstaller)</li>
+                <li>Перевірте температуру GPU (HWiNFO64)</li>
+                <li>Зменшіть розгін, якщо розігнано</li>
+                <li>Збільшити тайм-аут TDR (просунуте, через реєстр)</li>
+            </ol>
+        </div>
+    </details>
+</div>
+
+<!-- ==================== 9. UPS ==================== -->
+<div class="section" id="ups">
+    <h2><span class="section-icon">&#128267;</span> 9. Налаштування UPS (APC Smart-UPS)</h2>
+
+    <h3>Підключення APC SMC1000IC до ПК</h3>
+    <div class="steps">
+        <div class="step">
+            <div class="step-title">Знайдіть USB порт на задній панелі UPS</div>
+            <div class="step-desc">Порт USB Type-A на задній панелі SMC1000IC.</div>
+        </div>
+        <div class="step">
+            <div class="step-title">Підключіть USB кабель</div>
+            <div class="step-desc">Використовуйте USB кабель, що йде в комплекті з UPS. Підключіть USB порт UPS до будь-якого USB порту на ПК.</div>
+        </div>
+        <div class="step">
+            <div class="step-title">Встановіть програму моніторингу</div>
+            <div class="step-desc">Запустіть <code>install-powerchute.bat</code> (офіційне ПЗ APC) або <code>install-apcupsd.bat</code> (безкоштовна альтернатива з відкритим кодом).</div>
+        </div>
+        <div class="step">
+            <div class="step-title">Перевірте у нашій діагностиці</div>
+            <div class="step-desc">Запустіть diagnose-reboots знову. Секція 51 тепер повинна показувати заряд батареї, напругу, час автономної роботи.</div>
+        </div>
+    </div>
+
+    <h3>Вибір програми для UPS</h3>
+    <table>
+        <tr><th>Функція</th><th>PowerChute PE</th><th>apcupsd</th></tr>
+        <tr><td>Ціна</td><td>Безкоштовно</td><td>Безкоштовно (відкритий код)</td></tr>
+        <tr><td>Графічний інтерфейс</td><td>&#9989; Іконка в треї</td><td>&#9989; Веб-інтерфейс</td></tr>
+        <tr><td>Авто-вимкнення</td><td>&#9989;</td><td>&#9989;</td></tr>
+        <tr><td>Журнал подій</td><td>&#9989;</td><td>&#9989;</td></tr>
+        <tr><td>Деталізація</td><td>Базова</td><td>Детальна (напруга, навантаження, температура)</td></tr>
+        <tr><td>Хмарний моніторинг</td><td>Через SmartConnect</td><td>&#10060;</td></tr>
+        <tr><td>Найкраще для</td><td>Простого налаштування</td><td>Детальної діагностики</td></tr>
+    </table>
+
+    <div class="alert alert-success">
+        <span class="alert-icon">&#128267;</span>
+        <div><strong>SmartConnect:</strong> Ваш SMC1000IC підтримує хмарний моніторинг APC SmartConnect. Зареєструйтесь на <code>https://smartconnect.apc.com</code> для віддаленого моніторингу UPS з будь-якого місця.</div>
+    </div>
+</div>
+
+<!-- ==================== 10. COMMANDS ==================== -->
+<div class="section" id="commands">
+    <h2><span class="section-icon">&#128187;</span> 10. Довідник корисних команд</h2>
+
+    <h3>&#128736; Команди відновлення системи</h3>
+    <pre><span class="comment"># Перевірка та відновлення системних файлів</span>
+<span class="cmd">sfc /scannow</span>
+
+<span class="comment"># Відновлення сховища компонентів Windows</span>
+<span class="cmd">DISM /Online /Cleanup-Image /RestoreHealth</span>
+
+<span class="comment"># Перевірка диска на помилки (потрібен перезапуск для C:)</span>
+<span class="cmd">chkdsk C: /f</span>
+
+<span class="comment"># Повне сканування поверхні диска (займає години)</span>
+<span class="cmd">chkdsk C: /r</span>
+
+<span class="comment"># Запустити діагностику оперативної пам'яті</span>
+<span class="cmd">mdsched.exe</span></pre>
+
+    <h3>&#128274; Команди безпеки</h3>
+    <pre><span class="comment"># Увімкнути Defender</span>
+<span class="cmd">Set-MpPreference -DisableRealtimeMonitoring $false</span>
+
+<span class="comment"># Увімкнути брандмауер</span>
+<span class="cmd">Set-NetFirewallProfile -All -Enabled True</span>
+
+<span class="comment"># Увімкнути Windows Update</span>
+<span class="cmd">Set-Service wuauserv -StartupType Automatic</span>
+<span class="cmd">Start-Service wuauserv</span>
+
+<span class="comment"># Повне сканування на шкідливе ПЗ</span>
+<span class="cmd">Start-MpScan -ScanType FullScan</span>
+
+<span class="comment"># Швидке сканування</span>
+<span class="cmd">Start-MpScan -ScanType QuickScan</span></pre>
+
+    <h3>&#128200; Діагностичні команди</h3>
+    <pre><span class="comment"># Переглянути останні несподівані перезавантаження</span>
+<span class="cmd">Get-WinEvent -FilterHashtable @{LogName='System'; ProviderName='Microsoft-Windows-Kernel-Power'; Id=41} -MaxEvents 10 | fl</span>
+
+<span class="comment"># Переглянути події BSOD</span>
+<span class="cmd">Get-WinEvent -FilterHashtable @{LogName='System'; ProviderName='Microsoft-Windows-WER-SystemErrorReporting'; Id=1001} -MaxEvents 5 | fl</span>
+
+<span class="comment"># Дані SMART диска</span>
+<span class="cmd">Get-PhysicalDisk | Get-StorageReliabilityCounter | fl</span>
+
+<span class="comment"># Стан батареї / UPS</span>
+<span class="cmd">Get-CimInstance Win32_Battery | fl *</span>
+
+<span class="comment"># Інформація про GPU</span>
+<span class="cmd">Get-CimInstance Win32_VideoController | fl Name, DriverVersion, DriverDate, Status</span>
+
+<span class="comment"># Температура (термальні зони)</span>
+<span class="cmd">Get-CimInstance MSAcpi_ThermalZoneTemperature -Namespace root/wmi | select InstanceName, @{N='Temp_C';E={($_.CurrentTemperature - 2732) / 10}}</span></pre>
+
+    <h3>&#128267; Команди UPS (apcupsd)</h3>
+    <pre><span class="comment"># Переглянути стан UPS</span>
+<span class="cmd">C:\apcupsd\bin\apcaccess.exe status</span>
+
+<span class="comment"># Переглянути події UPS</span>
+<span class="cmd">type C:\apcupsd\etc\apcupsd\apcupsd.events</span>
+
+<span class="comment"># Перезапустити службу apcupsd</span>
+<span class="cmd">net stop apcupsd && net start apcupsd</span></pre>
+</div>
+
+<!-- ==================== 11. FAQ ==================== -->
+<div class="section" id="faq">
+    <h2><span class="section-icon">&#10067;</span> 11. Часті запитання (FAQ)</h2>
+
+    <details>
+        <summary>&#128300; Чи безпечно запускати ці скрипти?</summary>
+        <div>Так. Обидва скрипти працюють <strong>тільки на читання</strong> &mdash; вони збирають інформацію, але не змінюють налаштування системи, не встановлюють програми, не змінюють файли. Hardware-check запускає безпечні тести (математичні обчислення, виділення пам'яті, запис/читання файлу), які не пошкоджують обладнання.</div>
+    </details>
+
+    <details>
+        <summary>&#128338; Скільки часу займає виконання скриптів?</summary>
+        <div>
+            <ul>
+                <li><strong>diagnose-reboots.ps1:</strong> 1-3 хвилини (залежить від розміру журналів подій)</li>
+                <li><strong>hardware-check.ps1:</strong> 3-5 хвилин (включає стрес-тести та тест швидкості диска)</li>
+            </ul>
+        </div>
+    </details>
+
+    <details>
+        <summary>&#128272; Чому скрипти потребують прав адміністратора?</summary>
+        <div>Багато журналів подій Windows (Security, WHEA) та дані обладнання (SMART, батарея, термальні датчики) вимагають прав адміністратора для читання. Без адміна багато секцій покажуть "[Error]" або порожні дані.</div>
+    </details>
+
+    <details>
+        <summary>&#128683; Що означає "[Error] The parameter is incorrect"?</summary>
+        <div>Це з'являється на старих збірках Windows 10 (до 21H2), де деякі параметри запитів журналів подій не підтримуються. Ці секції будуть пропущені. Це не проблема скрипта чи ПК &mdash; просто обмеження сумісності цієї версії Windows.</div>
+    </details>
+
+    <details>
+        <summary>&#128190; Де зберігаються файли звітів?</summary>
+        <div>У тій самій папці, де знаходиться скрипт. Імена файлів включають ім'я комп'ютера та часову мітку:
+            <ul>
+                <li><code>diag-report-ІМЯКОМП-РРРРММДД-ГГХХСС.txt</code></li>
+                <li><code>hw-check-ІМЯКОМП-РРРРММДД-ГГХХСС.txt</code></li>
+            </ul>
+        </div>
+    </details>
+
+    <details>
+        <summary>&#127760; Чи можна запускати скрипти без інтернету?</summary>
+        <div>Так. Скрипти повністю працюють офлайн. Єдина секція, яка потребує інтернету &mdash; секція 41 (Тест з'єднання), яка пінгує зовнішні сервери &mdash; вона просто покаже "failed" без інтернету, що очікувано.</div>
+    </details>
+
+    <details>
+        <summary>&#128187; Скрипти не запускаються / помилка "execution policy"</summary>
+        <div>Використовуйте цю команду для обходу:
+            <pre><span class="cmd">powershell</span> <span class="flag">-ExecutionPolicy Bypass</span> <span class="flag">-File</span> <span class="path">"шлях\до\скрипта.ps1"</span></pre>
+            Або використовуйте .bat файли запуску, які вже включають цей параметр автоматично.
+        </div>
+    </details>
+
+    <details>
+        <summary>&#128202; Звіт показує "No data" у багатьох секціях</summary>
+        <div>Типові причини:
+            <ul>
+                <li>Не запущено від адміністратора (найімовірніше)</li>
+                <li>Журнали подій були нещодавно очищені</li>
+                <li>Свіжа установка Windows (ще немає історії)</li>
+                <li>Стара збірка Windows 10 (деякі запити не підтримуються)</li>
+            </ul>
+        </div>
+    </details>
+
+    <details>
+        <summary>&#128296; Стрес-тест CPU показує 0 операцій</summary>
+        <div>Це може статися на повільних процесорах, де тестові завдання не встигають завершитись у відведений час. Тест все одно дійсний &mdash; якщо ПК не зависав під час тесту, CPU ймовірно стабільний. Для ретельного тестування CPU використовуйте спеціалізовані програми, як-от Prime95 або AIDA64.</div>
+    </details>
+
+    <details>
+        <summary>&#128268; Як визначити, що спричиняє ребути &mdash; БЖ чи UPS?</summary>
+        <div>
+            <ol>
+                <li>Встановіть PowerChute або apcupsd для моніторингу UPS</li>
+                <li>Перевірте журнал подій UPS</li>
+                <li>Якщо UPS показує події втрати живлення одночасно з ребутами ПК &rarr; проблема зовнішнього живлення</li>
+                <li>Якщо UPS не показує подій під час ребутів ПК &rarr; проблема з БЖ або внутрішня проблема ПК</li>
+                <li>Спробуйте підключити ПК напряму до розетки (в обхід UPS) для тесту</li>
+            </ol>
+        </div>
+    </details>
+</div>
+
+<!-- ==================== FOOTER ==================== -->
+<div class="footer">
+    <p>Windows Diagnostics Toolkit &mdash; v1.0 &mdash; Березень 2026</p>
+    <p style="margin-top: 5px;">Скрипти працюють тільки на читання і безпечні для використання. Вони не змінюють налаштування системи.</p>
+</div>
+
+</div>
+</body>
+</html>

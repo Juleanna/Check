@@ -1,0 +1,939 @@
+﻿==========================================================================
+       WINDOWS STABILITY DIAGNOSTICS REPORT
+       Generated: 2026-03-05 14:36:30
+==========================================================================
+
+==========================================================================
+  1. SYSTEM INFO
+==========================================================================
+  Computer:      Gigabyte Technology Co., Ltd. To be filled by O.E.M.
+  Name:          DESKTOP-NBDU3MU
+  Domain:        WORKGROUP
+  OS:            Майкрософт Windows 10 Education 10.0.19045 (Build 19045)
+  Architecture:  64-bit
+  Install Date:  2022-09-12
+  RAM:           7.9 GB
+  BIOS:          F2 (2016-03-15)
+  Secure Boot:   N/A
+  TimeZone:      (UTC+02:00) Helsinki, Kyiv, Riga, Sofia, Tallinn, Vilnius
+  Last Boot:     2026-03-05 14:27:34
+  Uptime:        0d 0h 8m
+
+==========================================================================
+  2. CPU / GPU / MOTHERBOARD
+==========================================================================
+  CPU:           Intel(R) Core(TM) i5-6400 CPU @ 2.70GHz
+  Cores/Threads: 4 / 4
+  Max Clock:     2701 MHz
+  Current Clock: 2701 MHz
+  Load:          7%
+  Voltage:       1 V
+  Motherboard:   Gigabyte Technology Co., Ltd. H110M-S2-CF
+  GPU:           Intel(R) HD Graphics 530
+    Driver:      26.20.100.7262 (2019-09-25)
+    Status:      OK | Availability: 3
+    VRAM:        1 GB
+
+==========================================================================
+  3. MEMORY (RAM) DETAILS
+==========================================================================
+  Physical:  7.9 GB total | 5.2 GB used (65.8%) | 2.7 GB free
+  PageFile:  C:\pagefile.sys | Size: 2560 MB | Used: 39 MB (1.5%)
+
+  --- RAM Modules ---
+  Slot 1: 8 GB DDR4 @ 2133 MHz (0423 TEAMGROUP-UD4-2400)
+
+==========================================================================
+  4. DISK HEALTH & SMART
+==========================================================================
+  Kingston DataTraveler 3.0 USB Device
+    Size: 58 GB | Status: OK | Interface: USB | Serial: 0000000005
+  Apacer AS350 256GB
+    Size: 238 GB | Status: OK | Interface: IDE | Serial: 115E072308CD00379467
+  TOSHIBA HDWD110
+    Size: 932 GB | Status: OK | Interface: IDE | Serial: 7987HR5FS
+  Seagate Basic SCSI Disk Device
+    Size: 932 GB | Status: OK | Interface: SCSI | Serial: NABZXL2X
+
+  --- Storage Reliability (SMART) ---
+  Seagate Basic: Health=Healthy | Media=Unspecified | Wear=
+    Temperature: 28 C | PowerOn: 2273 hrs | StartStop: 2582
+    ReadErrors: 0 | WriteErrors:  | Wear: 0
+  TOSHIBA HDWD110: Health=Healthy | Media=HDD | Wear=
+    Temperature: 33 C | PowerOn: 12787 hrs | StartStop: 3475
+    ReadErrors: 0 | WriteErrors:  | Wear: 0
+  Kingston DataTraveler 3.0: Health=Healthy | Media=Unspecified | Wear=
+    Temperature: 0 C | PowerOn:  hrs | StartStop: 
+    ReadErrors:  | WriteErrors:  | Wear: 0
+  Apacer AS350 256GB: Health=Healthy | Media=SSD | Wear=
+    Temperature: 33 C | PowerOn: 6555 hrs | StartStop: 
+    ReadErrors:  | WriteErrors:  | Wear: 0
+
+  --- Volumes ---
+  C: 83.2 GB free / 145.9 GB (57% free) [NTFS]
+  D: 89.3 GB free / 92 GB (97% free) [NTFS]
+  F: 80.7 GB free / 299.5 GB (27% free) [NTFS]
+  G: 593.4 GB free / 631.5 GB (94% free) [NTFS]
+  H: 665 GB free / 931.5 GB (71.4% free) [NTFS]
+
+==========================================================================
+  5. UNEXPECTED REBOOTS (Kernel-Power Event 41)
+==========================================================================
+  [!!!] Found 50 unexpected reboot(s)
+
+  #   Date                 BugCheck    PowerBtn  Sleep  Reason
+  --- -------------------- ----------- --------- ------ ------
+  1   2026-03-04 13:40:12  -           No        No     Power loss / Freeze
+  2   2026-03-04 13:20:45  -           No        No     Power loss / Freeze
+  3   2026-03-03 14:40:58  -           No        No     Power loss / Freeze
+  4   2026-02-27 13:44:02  -           No        No     Power loss / Freeze
+  5   2026-02-25 14:08:47  -           No        No     Power loss / Freeze
+  6   2026-01-17 08:00:29  -           No        No     Power loss / Freeze
+  7   2026-01-16 07:53:51  -           No        No     Power loss / Freeze
+  8   2025-12-29 07:42:55  -           No        No     Power loss / Freeze
+  9   2025-11-18 08:06:57  -           No        No     Power loss / Freeze
+  10  2025-11-17 07:46:38  -           No        No     Power loss / Freeze
+  11  2025-11-13 11:07:45  -           No        No     Power loss / Freeze
+  12  2025-11-12 11:23:27  -           No        No     Power loss / Freeze
+  13  2025-11-11 14:21:31  -           No        No     Power loss / Freeze
+  14  2025-11-11 13:13:36  -           No        No     Power loss / Freeze
+  15  2025-11-11 07:45:20  -           No        No     Power loss / Freeze
+  16  2025-11-10 15:17:26  -           No        No     Power loss / Freeze
+  17  2025-11-10 12:01:51  -           No        No     Power loss / Freeze
+  18  2025-11-10 07:44:32  -           No        No     Power loss / Freeze
+  19  2025-11-08 08:25:09  -           No        No     Power loss / Freeze
+  20  2025-11-07 16:55:33  -           No        No     Power loss / Freeze
+  21  2025-11-07 15:46:07  -           No        No     Power loss / Freeze
+  22  2025-11-07 14:55:24  -           No        No     Power loss / Freeze
+  23  2025-11-07 13:57:41  -           No        No     Power loss / Freeze
+  24  2025-11-07 13:48:28  -           No        No     Power loss / Freeze
+  25  2025-11-07 13:02:48  -           No        No     Power loss / Freeze
+  26  2025-11-07 07:43:32  -           No        No     Power loss / Freeze
+  27  2025-11-06 15:59:33  -           No        No     Power loss / Freeze
+  28  2025-11-06 07:48:57  -           No        No     Power loss / Freeze
+  29  2025-11-04 07:43:27  -           No        No     Power loss / Freeze
+  30  2025-11-03 07:44:03  -           No        No     Power loss / Freeze
+  31  2025-10-31 15:27:51  -           No        No     Power loss / Freeze
+  32  2025-10-30 16:49:30  -           No        No     Power loss / Freeze
+  33  2025-10-30 07:43:58  -           No        No     Power loss / Freeze
+  34  2025-10-29 07:44:09  -           No        No     Power loss / Freeze
+  35  2025-10-28 07:44:16  -           No        No     Power loss / Freeze
+  36  2025-10-25 07:50:29  -           No        No     Power loss / Freeze
+  37  2025-10-22 17:57:42  -           No        No     Power loss / Freeze
+  38  2025-10-20 07:43:57  -           No        No     Power loss / Freeze
+  39  2025-10-13 07:47:38  -           No        No     Power loss / Freeze
+  40  2025-10-10 07:45:46  -           No        No     Power loss / Freeze
+  41  2025-10-07 07:47:35  -           No        No     Power loss / Freeze
+  42  2025-10-06 07:43:28  -           No        No     Power loss / Freeze
+  43  2025-10-02 07:42:25  -           No        No     Power loss / Freeze
+  44  2025-10-01 07:44:27  -           No        No     Power loss / Freeze
+  45  2025-09-29 08:44:10  -           No        No     Power loss / Freeze
+  46  2025-09-27 09:03:27  -           No        No     Power loss / Freeze
+  47  2025-09-25 08:50:53  -           No        No     Power loss / Freeze
+  48  2025-09-22 15:31:50  -           No        No     Power loss / Freeze
+  49  2025-07-14 12:23:21  -           No        No     Power loss / Freeze
+  50  2025-07-11 09:23:56  -           No        No     Power loss / Freeze
+
+  --- Time pattern (hour of day) ---
+   7:00  20x  ####################
+  13:00   7x  #######
+  15:00   5x  #####
+   8:00   5x  #####
+  14:00   4x  ####
+  16:00   2x  ##
+   9:00   2x  ##
+  11:00   2x  ##
+  12:00   2x  ##
+  17:00   1x  #
+
+  --- Day of week pattern ---
+  Monday    12x  ############
+  Tuesday    8x  ########
+  Wednesday  7x  #######
+  Thursday   7x  #######
+  Friday    12x  ############
+  Saturday   4x  ####
+
+  Period: 2025-07-11 to 2026-03-04 (236 days)
+  Frequency: ~1.5 reboots per week
+
+==========================================================================
+  6. BSOD / BLUE SCREEN ERRORS
+==========================================================================
+  No BSOD events found.
+  --- Minidump files ---
+  2024-06-10 09:04:22  061024-5984-01.dmp  (1809 KB)
+
+==========================================================================
+  7. WHEA HARDWARE ERRORS
+==========================================================================
+  No WHEA hardware errors found.
+
+==========================================================================
+  8. CRITICAL SYSTEM EVENTS (Level = Critical)
+==========================================================================
+  All critical events are Kernel-Power 41 (shown above).
+
+==========================================================================
+  9. SYSTEM ERRORS (last 30 days)
+==========================================================================
+  Top error sources:
+
+  Count  Source
+  -----  ------
+  23     Microsoft-Windows-DistributedCOM
+  17     Microsoft-Windows-WindowsUpdateClient
+  17     Service Control Manager
+  8      Microsoft-Windows-TPM-WMI
+  5      EventLog
+  1      disk
+
+  --- Last 20 unique errors ---
+  2026-03-05 14:32  [Microsoft-Windows-TPM-WMI] #1801
+    Secure Boot CA/keys need to be updated. This device signature information is included...
+  2026-03-05 14:29  [Service Control Manager] #7000
+    Не вдалося запустити службу Служба Оновлення Google (gupdate) через таку помилку:
+  2026-03-05 14:29  [Service Control Manager] #7009
+    Вичерпано час очікування (30000 мс) для встановлення підключення служби Служба Оновле...
+  2026-03-05 14:27  [Microsoft-Windows-DistributedCOM] #10010
+    The server {9BA05972-F6A8-11CF-A442-00A0C90A8F39} did not register with DCOM within t...
+  2026-03-05 14:16  [disk] #11
+    The driver detected a controller error on \Device\Harddisk3\DR3.
+  2026-03-05 13:39  [Service Control Manager] #7030
+    Службу Apcupsd UPS Monitor позначено як інтерактивну. Однак у системі заборонено інте...
+  2026-03-05 07:42  [Microsoft-Windows-WindowsUpdateClient] #20
+    Помилка інсталяції. Через помилку 0x8024200B не вдалося інсталювати таке оновлення: H...
+  2026-03-04 13:40  [EventLog] #6008
+    The previous system shutdown at 13:20:50 on ‎04.‎03.‎2026 was unexpected.
+
+==========================================================================
+  10. APPLICATION CRASHES (last 30 days)
+==========================================================================
+  Crashing applications:
+
+  Pver3201.exe - 25 crash(es)
+    2026-03-05 12:40 (module: 74a4)
+    2026-03-05 12:39 (module: 74a4)
+    2026-03-04 14:50 (module: KERNELBASE.dll)
+  QCut.exe - 14 crash(es)
+    2026-02-19 15:51 (module: QCut.exe)
+    2026-02-19 15:51 (module: QCut.exe)
+    2026-02-19 15:51 (module: QCut.exe)
+  MasterOfPatterns_4_0.exe - 7 crash(es)
+    2026-03-05 10:21 (module: MasterOfPatterns_4_0.exe)
+    2026-03-05 10:21 (module: MasterOfPatterns_4_0.exe)
+    2026-03-05 10:10 (module: MasterOfPatterns_4_0.exe)
+  Server_Julivi.exe - 4 crash(es)
+    2026-03-05 12:50 (module: 5827)
+    2026-03-05 12:50 (module: 5827)
+    2026-03-05 12:39 (module: 61b0)
+  Monster.exe - 3 crash(es)
+    2026-03-05 12:50 (module: 3641)
+    2026-03-05 12:50 (module: 3641)
+    2026-02-20 15:04 (module: unknown)
+  4097 - 2 crash(es)
+    2026-03-05 13:33 (module: Pass)
+    2026-03-05 13:33 (module: Pass)
+  Viber.exe - 2 crash(es)
+    2026-02-13 14:04 (module: P5:)
+    2026-02-06 16:20 (module: 1210)
+  Telegram.exe - 1 crash(es)
+    2026-02-26 14:05 (module: P5:)
+  AutoMarkerServer.exe - 1 crash(es)
+    2026-02-05 16:58 (module: 9ed5)
+  chrome.exe - 1 crash(es)
+    2026-03-05 14:20 (module: P5:)
+  msedgewebview2.exe - 1 crash(es)
+    2026-02-11 07:57 (module: P5:)
+  msedge.exe - 1 crash(es)
+    2026-02-14 12:50 (module: P5:)
+
+==========================================================================
+  11. APPLICATION HANGS (Not Responding)
+==========================================================================
+  Found 9 application hang(s):
+
+  Pver3201.exe - 4 hang(s)
+  Server_Julivi.exe - 2 hang(s)
+  Monster.exe - 1 hang(s)
+  Viber.exe - 1 hang(s)
+  AutoMarkerServer.exe - 1 hang(s)
+
+==========================================================================
+  12. THERMAL / POWER / THROTTLING EVENTS
+==========================================================================
+  Kernel-Processor-Power events:
+  2026-03-05 14:27:37  #55  Processor 3 in group 0 exposes the following power management capabilities:
+  2026-03-05 14:27:37  #55  Processor 2 in group 0 exposes the following power management capabilities:
+  2026-03-05 14:27:37  #55  Processor 1 in group 0 exposes the following power management capabilities:
+  2026-03-05 14:27:37  #55  Processor 0 in group 0 exposes the following power management capabilities:
+  2026-03-05 13:32:29  #55  Processor 3 in group 0 exposes the following power management capabilities:
+  2026-03-05 13:32:29  #55  Processor 2 in group 0 exposes the following power management capabilities:
+  2026-03-05 13:32:29  #55  Processor 1 in group 0 exposes the following power management capabilities:
+  2026-03-05 13:32:29  #55  Processor 0 in group 0 exposes the following power management capabilities:
+  2026-03-04 13:40:13  #55  Processor 3 in group 0 exposes the following power management capabilities:
+  2026-03-04 13:40:13  #55  Processor 2 in group 0 exposes the following power management capabilities:
+
+  [Error] The parameter is incorrect
+
+  --- Current thermal zones ---
+  ACPI\ThermalZone\TZ00_0: 27.8 C
+  ACPI\ThermalZone\TZ01_0: 29.8 C
+
+==========================================================================
+  13. BATTERY HEALTH
+==========================================================================
+  No battery detected (desktop PC).
+
+==========================================================================
+  14. POWER PLAN SETTINGS
+==========================================================================
+  Power Scheme GUID: 381b4222-f694-41f0-9685-ff5bb260df2e  (Збалансований)
+
+  --- Sleep / Hibernate ---
+  Sleep timeout: 0 min (0 sec)
+  Sleep timeout: 15 min (900 sec)
+  Hibernate timeout: 0 min (0 sec)
+  Hibernate timeout: 0 min (0 sec)
+
+  Fast Startup: Enabled
+
+  --- Wake Sources (last 10) ---
+  Timer set by [SERVICE] \Device\HarddiskVolume2\Windows\System32\svchost.exe (SystemEventsBroker) expires at 9:35:19 on 06.03.2026.
+  Reason: Windows will execute 'NT TASK\HP\HP Print Scan Doctor\Printer Health Monitor' scheduled task that requested waking the computer.
+
+  Wake History Count - 0
+
+==========================================================================
+  15. SLEEP / WAKE HISTORY (last 20 events)
+==========================================================================
+  Event  Date                 Action
+  -----  -------------------- ------
+  107    2026-03-05 14:05:15  WAKE resumed
+  42     2026-03-05 14:05:09  SLEEP entered (Battery)
+  107    2026-03-05 13:40:50  WAKE resumed
+  42     2026-03-05 13:40:43  SLEEP entered (Battery)
+  107    2026-03-05 13:36:25  WAKE resumed
+  42     2026-03-05 13:36:19  SLEEP entered (Battery)
+  107    2026-03-05 13:34:45  WAKE resumed
+  42     2026-03-05 13:34:39  SLEEP entered (Battery)
+  107    2026-03-04 16:58:50  WAKE resumed
+  42     2026-03-04 16:58:48  SLEEP entered (Application API)
+  107    2026-03-03 16:54:23  WAKE resumed
+  42     2026-03-03 16:54:21  SLEEP entered (Application API)
+  107    2026-03-02 16:54:40  WAKE resumed
+  42     2026-03-02 16:54:38  SLEEP entered (Application API)
+  107    2026-02-28 15:06:22  WAKE resumed
+  42     2026-02-28 15:06:20  SLEEP entered (Application API)
+  107    2026-02-27 17:20:57  WAKE resumed
+  42     2026-02-27 17:20:55  SLEEP entered (Application API)
+  107    2026-02-27 08:15:23  WAKE resumed
+  42     2026-02-27 08:15:21  SLEEP entered (Application API)
+
+==========================================================================
+  16. DRIVER ISSUES
+==========================================================================
+  No driver load failures (Event 219).
+
+  --- Problem Devices ---
+  All devices appear OK.
+
+  --- Recently installed/updated drivers ---
+  2025-10-10  USB Root Hub (USB 3.0) (v10.0.19041.6456)
+  2025-10-10  USB Root Hub (USB 3.0) (v10.0.19041.6456)
+  2025-10-10  Generic USB Hub (v10.0.19041.6456)
+  2025-07-07  High Definition Audio Controller (v10.0.19041.6157)
+  2025-07-04  USB xHCI Compliant Host Controller (v10.0.19041.5794)
+  2025-07-04  USB xHCI Compliant Host Controller (v10.0.19041.5794)
+  2024-09-13  Intel(R) Software Guard Extensions Platform Software Component (v2.25.100.3)
+  2024-09-13  Intel(R) Software Guard Extensions Device (v2.25.100.3)
+  2024-06-27  APC UPS (v1.3.0.0)
+  2023-10-19  High Definition Audio Device (v10.0.19041.3636)
+
+==========================================================================
+  17. NETWORK ADAPTERS
+==========================================================================
+  Realtek PCIe GbE Family Controller
+    MAC: 40:8D:5C:EF:AA:AE | Speed: 100Mbps | Connected
+
+  --- Network Errors (last 30 days) ---
+  No NDIS errors found.
+
+==========================================================================
+  18. WINDOWS UPDATES (last 20)
+==========================================================================
+  [OK ] 2026-03-05  Оновлення механізму виявлення загроз для Microsoft Defender Antiv...
+  [OK ] 2026-03-05  Оновлення механізму виявлення загроз для Microsoft Defender Antiv...
+  [FAIL] 2026-03-05  Hewlett-Packard - USB - 1/16/2017 12:00:00 AM - 44.0.3748.1716
+  [OK ] 2026-03-04  Оновлення механізму виявлення загроз для Microsoft Defender Antiv...
+  [OK ] 2026-03-04  Оновлення механізму виявлення загроз для Microsoft Defender Antiv...
+  [OK ] 2026-03-03  Оновлення механізму виявлення загроз для Microsoft Defender Antiv...
+  [FAIL] 2026-03-03  Hewlett-Packard - USB - 1/16/2017 12:00:00 AM - 44.0.3748.1716
+  [OK ] 2026-03-03  Оновлення механізму виявлення загроз для Microsoft Defender Antiv...
+  [OK ] 2026-03-03  Оновлення механізму виявлення загроз для Microsoft Defender Antiv...
+  [OK ] 2026-03-02  Оновлення механізму виявлення загроз для Microsoft Defender Antiv...
+  [FAIL] 2026-03-02  Hewlett-Packard - USB - 1/16/2017 12:00:00 AM - 44.0.3748.1716
+  [OK ] 2026-02-28  Оновлення механізму виявлення загроз для Microsoft Defender Antiv...
+  [OK ] 2026-02-27  Оновлення механізму виявлення загроз для Microsoft Defender Antiv...
+  [FAIL] 2026-02-27  Hewlett-Packard - USB - 1/16/2017 12:00:00 AM - 44.0.3748.1716
+  [OK ] 2026-02-27  Оновлення механізму виявлення загроз для Microsoft Defender Antiv...
+  [OK ] 2026-02-26  Оновлення механізму виявлення загроз для Microsoft Defender Antiv...
+  [FAIL] 2026-02-26  Hewlett-Packard - USB - 1/16/2017 12:00:00 AM - 44.0.3748.1716
+  [OK ] 2026-02-25  Оновлення механізму виявлення загроз для Microsoft Defender Antiv...
+  [OK ] 2026-02-25  Оновлення механізму виявлення загроз для Microsoft Defender Antiv...
+  [FAIL] 2026-02-24  Hewlett-Packard - USB - 1/16/2017 12:00:00 AM - 44.0.3748.1716
+  [!] 6 update(s) FAILED
+
+  --- Pending Reboot Check ---
+  [!] REBOOT PENDING: PendingFileRename
+
+==========================================================================
+  19. STARTUP PROGRAMS
+==========================================================================
+  --- Registry Run (HKLM) ---
+  SecurityHealth: C:\Windows\system32\SecurityHealthSystray.exe
+
+  --- Registry Run (HKCU) ---
+  OneDrive: "C:\Users\User\AppData\Local\Microsoft\OneDrive\OneDrive.exe" /background
+  Firefox Browser: C:\Firefox\X-Firefox.exe
+  Skype for Desktop: C:\Program Files (x86)\Microsoft\Skype for Desktop\Skype.exe
+  Microsoft Edge Update: "C:\Users\User\AppData\Local\Microsoft\EdgeUpdate\1.3.223.11\MicrosoftEdgeUpdate...
+  com.squirrel.Teams.Teams: C:\Users\User\AppData\Local\Microsoft\Teams\Update.exe --processStart "Teams.exe...
+  Viber: "C:\Users\User\AppData\Local\Viber\Viber.exe" AutoStart
+  ut: "C:\Users\User\AppData\Roaming\uTorrent\uTorrent.exe"  /MINIMIZED
+  Teams: "C:\Users\User\AppData\Local\Microsoft\WindowsApps\MSTeams_8wekyb3d8bbwe\ms-team...
+
+  --- Startup Folder ---
+  (empty)
+
+==========================================================================
+  20. FAILED / STOPPED CRITICAL SERVICES
+==========================================================================
+  Service                Status     StartType
+  ---------------------- ---------- ----------
+  Windows Update         Running    Manual
+  Антивірус для Microsof Running    Automatic
+  Background Intelligent Stopped    Manual [!]
+  Windows Event Log      Running    Automatic
+  Планувальник завдань   Running    Automatic
+  Windows Management Ins Running    Automatic
+  Cryptographic Services Running    Automatic
+  DHCP Client            Running    Automatic
+  DNS Client             Running    Automatic
+  Workstation            Running    Automatic
+  Plug and Play          Running    Manual
+  Power                  Running    Automatic
+  Security Accounts Mana Running    Automatic
+  Print Spooler          Running    Automatic
+  Windows Time           Running    Automatic
+  Автонастроювання WLAN  Stopped    Manual [!]
+
+  --- Service crashes (Event 7034/7031, last 30 days) ---
+  No service crashes found.
+
+==========================================================================
+  21. SCHEDULED TASKS (reboot-related)
+==========================================================================
+  [Disabled] \Microsoft\Windows\Management\Provisioning\RunOnReboot
+    Last run: 1999-11-30 00:00
+  [Ready] \Microsoft\Windows\Plug and Play\Device Install Reboot Required
+    Last run: 2026-03-05 14:27
+  [Ready] \Microsoft\Windows\SoftwareProtectionPlatform\SvcRestartTask
+    Last run: 2026-02-27 12:51
+  [Disabled] \Microsoft\Windows\SoftwareProtectionPlatform\SvcRestartTaskLogon
+    Last run: 2026-01-16 07:54
+  [Disabled] \Microsoft\Windows\SoftwareProtectionPlatform\SvcRestartTaskNetwork
+    Last run: 2026-01-16 11:38
+  [Disabled] \Microsoft\Windows\UpdateOrchestrator\Reboot_AC
+    Last run: 2025-10-17 08:14
+  [Disabled] \Microsoft\Windows\UpdateOrchestrator\Reboot_Battery
+    Last run: 2025-10-17 08:14
+  [Ready] \Microsoft\Windows\UpdateOrchestrator\Report policies
+    Last run: 2026-03-05 11:07
+  [Disabled] \Microsoft\Windows\UpdateOrchestrator\Schedule Maintenance Work
+    Last run: 1999-11-30 00:00
+  [Ready] \Microsoft\Windows\UpdateOrchestrator\Schedule Scan
+    Last run: 2026-03-05 13:36
+  [Ready] \Microsoft\Windows\UpdateOrchestrator\Schedule Scan Static Task
+    Last run: 2026-03-04 15:45
+  [Disabled] \Microsoft\Windows\UpdateOrchestrator\Schedule Wake To Work
+    Last run: 1999-11-30 00:00
+  [Disabled] \Microsoft\Windows\UpdateOrchestrator\Schedule Work
+    Last run: 2026-01-09 10:32
+  [Ready] \Microsoft\Windows\UpdateOrchestrator\Start Oobe Expedite Work
+    Last run: 2026-03-05 13:47
+  [Ready] \Microsoft\Windows\UpdateOrchestrator\StartOobeAppsScanAfterUpdate
+    Last run: 2025-10-20 08:00
+  [Ready] \Microsoft\Windows\UpdateOrchestrator\StartOobeAppsScan_LicenseAccepted
+    Last run: 1999-11-30 00:00
+  [Ready] \Microsoft\Windows\UpdateOrchestrator\UpdateModelTask
+    Last run: 2022-09-12 12:21
+  [Ready] \Microsoft\Windows\UpdateOrchestrator\USO_UxBroker
+    Last run: 2026-03-05 07:45
+  [Ready] \Microsoft\Windows\WindowsUpdate\Refresh Group Policy Cache
+    Last run: 2024-08-02 15:03
+  [Ready] \Microsoft\Windows\WindowsUpdate\Scheduled Start
+    Last run: 2026-03-05 13:06
+  [Ready] \Microsoft\Windows\WindowsUpdate\RUXIM\PLUGScheduler
+    Last run: 2026-03-05 14:27
+
+==========================================================================
+  22. ANTIVIRUS STATUS
+==========================================================================
+  Windows Defender
+    Status: Enabled | Definitions: Up-to-date
+
+==========================================================================
+  23. RECENTLY INSTALLED SOFTWARE (last 30 days)
+==========================================================================
+  2026-03-05  Microsoft Visual C++ 2022 X64 Additional Runtime - 14.44.35211 v14.44.35211
+  2026-03-05  Microsoft Visual C++ 2022 X64 Minimum Runtime - 14.44.35211 v14.44.35211
+  2026-03-02  Середовище виконання Microsoft Edge WebView2 v145.0.3800.82
+  2026-02-27  Microsoft Edge v145.0.3800.82
+  2026-02-26  Google Chrome v145.0.7632.117
+
+==========================================================================
+  24. SYSTEM FILE INTEGRITY (SFC log)
+==========================================================================
+  No corruption indicators in recent CBS.log.
+
+  Tip: Run 'sfc /scannow' and 'DISM /Online /Cleanup-Image /RestoreHealth' for full check.
+
+==========================================================================
+  25. RELIABILITY HISTORY (last 20 events)
+==========================================================================
+  2026-03-05 14:26  [MsiInstaller]
+    Інсталятор Windows інсталював продукт. Ім'я продукту: Microsoft Visual C++ 2022 ...
+  2026-03-05 14:26  [MsiInstaller]
+    Інсталятор Windows інсталював продукт. Ім'я продукту: Microsoft Visual C++ 2022 ...
+  2026-03-05 14:26  [MsiInstaller]
+    Інсталятор Windows потребує перезавантаження системи. Ім'я продукту: Microsoft V...
+  2026-03-05 13:54  [Microsoft-Windows-WindowsUpdateClient]
+    Інсталяцію завершено. Завершено інсталяцію таких оновлень: Оновлення механізму в...
+  2026-03-05 12:50  [Application Hang]
+    The program Server_Julivi.exe version 4.211.1.826 stopped interacting with Windo...
+  2026-03-05 12:50  [Application Hang]
+    The program Monster.exe version 1.0.0.631 stopped interacting with Windows and w...
+  2026-03-05 12:39  [Application Hang]
+    The program Pver3201.exe version 4.0.7721.25952 stopped interacting with Windows...
+  2026-03-05 12:39  [Application Hang]
+    The program Server_Julivi.exe version 4.211.1.826 stopped interacting with Windo...
+  2026-03-05 10:21  [Application Error]
+    Назва аварійного застосунку: MasterOfPatterns_4_0.exe, версія: 0.0.0.0, позначка...
+  2026-03-05 10:10  [Application Error]
+    Назва аварійного застосунку: MasterOfPatterns_4_0.exe, версія: 0.0.0.0, позначка...
+  2026-03-05 07:43  [Microsoft-Windows-WindowsUpdateClient]
+    Інсталяцію завершено. Завершено інсталяцію таких оновлень: Оновлення механізму в...
+  2026-03-05 07:42  [Microsoft-Windows-WindowsUpdateClient]
+    Помилка інсталяції. Через помилку 0x8024200B не вдалося інсталювати таке оновлен...
+  2026-03-04 14:50  [Application Error]
+    Назва аварійного застосунку: Pver3201.exe, версія: 4.0.7721.25952, позначка часу...
+  2026-03-04 14:50  [Application Error]
+    Назва аварійного застосунку: Pver3201.exe, версія: 4.0.7721.25952, позначка часу...
+  2026-03-04 13:40  [EventLog]
+    The previous system shutdown at 13:20:50 on ‎04.‎03.‎2026 was unexpected.
+  2026-03-04 13:31  [Microsoft-Windows-WindowsUpdateClient]
+    Інсталяцію завершено. Завершено інсталяцію таких оновлень: Оновлення механізму в...
+  2026-03-04 13:20  [EventLog]
+    The previous system shutdown at 12:49:19 on ‎04.‎03.‎2026 was unexpected.
+  2026-03-04 09:54  [Application Hang]
+    The program Pver3201.exe version 4.0.7721.25952 stopped interacting with Windows...
+  2026-03-04 07:43  [Microsoft-Windows-WindowsUpdateClient]
+    Інсталяцію завершено. Завершено інсталяцію таких оновлень: Оновлення механізму в...
+  2026-03-03 14:52  [Microsoft-Windows-WindowsUpdateClient]
+    Інсталяцію завершено. Завершено інсталяцію таких оновлень: Оновлення механізму в...
+
+==========================================================================
+  26. USB DEVICE ERRORS (last 30 days)
+==========================================================================
+  No USB errors found.
+
+==========================================================================
+  27. EVENT LOG HEALTH
+==========================================================================
+  Log           Size (MB)  Max (MB)  Records   Full?
+  ------------- --------   -------   --------  -----
+  System            20         20       37938  No
+  Application       20         20       22169  No
+  Security          20         20       31946  No
+
+==========================================================================
+  28. BOOT PERFORMANCE
+==========================================================================
+  Last boot times:
+
+  2026-03-05 14:29  Total: 63.3s | Main: 13.7s
+  2026-03-05 13:34  Total: 65.5s | Main: 14.1s
+  2026-03-04 13:43  Total: 68.4s | Main: 23.5s
+  2026-03-04 13:28  Total: 64.7s | Main: 13.4s
+  2026-03-03 14:44  Total: 104.3s | Main: 16.9s
+
+  --- Shutdown events ---
+  2026-03-05 14:27  The process C:\Windows\Temp\{D8160821-F360-4E39-8191-9D3A5B29281F}\.cr\vc_redist.x64.exe (...
+  2026-03-04 16:58  The process C:\Windows\System32\RuntimeBroker.exe (DESKTOP-NBDU3MU) has initiated the Вимк...
+  2026-03-03 16:54  The process C:\Windows\System32\RuntimeBroker.exe (DESKTOP-NBDU3MU) has initiated the Вимк...
+  2026-02-27 17:20  The process C:\Windows\System32\RuntimeBroker.exe (DESKTOP-NBDU3MU) has initiated the Вимк...
+  2026-02-25 17:06  The process C:\Windows\System32\RuntimeBroker.exe (DESKTOP-NBDU3MU) has initiated the Вимк...
+  2026-02-24 17:19  The process C:\Windows\System32\RuntimeBroker.exe (DESKTOP-NBDU3MU) has initiated the Вимк...
+  2026-01-17 14:49  The process C:\Windows\System32\RuntimeBroker.exe (DESKTOP-NBDU3MU) has initiated the Вимк...
+  2026-01-16 15:36  The process C:\Windows\System32\RuntimeBroker.exe (DESKTOP-NBDU3MU) has initiated the пере...
+  2026-01-08 15:00  The process C:\Windows\System32\RuntimeBroker.exe (DESKTOP-NBDU3MU) has initiated the Вимк...
+  2025-12-29 16:46  The process C:\Windows\System32\RuntimeBroker.exe (DESKTOP-NBDU3MU) has initiated the Вимк...
+
+==========================================================================
+  29. TOP PROCESSES BY MEMORY (current)
+==========================================================================
+  PID     Memory (MB)  CPU(s)  Process
+  ------  ----------   ------  -------
+  1764         357        6,3  Memory Compression
+  3464         315         65  MsMpEng
+  4268         281         50  pcssagent
+  7096         249       30,4  chrome
+  8724         249        4,8  Viber
+  5556         229        8,8  powershell
+  6264         185       23,5  explorer
+  8756         170        3,9  powershell
+  5256         150       12,5  chrome
+  3408         134        2,3  chrome
+  8308         114        1,9  PhoneExperienceHost
+  6652         113        2,3  chrome
+  11812        109       18,1  chrome
+  1120         105       22,7  dwm
+  5480         105        2,4  chrome
+
+==========================================================================
+  30. SECURITY - FAILED LOGINS & SUSPICIOUS EVENTS
+==========================================================================
+  [!] Found 50 failed login attempt(s) in last 30 days
+
+  Count  Account (Source)
+  -----  ----------------
+  48     user (from fe80::d93c:d1a0:59ff:ddf4)
+  2      User (from 127.0.0.1)
+  [!!!] High number of failed logins (50) - possible brute force
+
+  --- Recent successful logins ---
+  2026-03-05 14:27  User (Interactive)
+  2026-03-05 14:27  ANONYMOUS LOGON (Network)
+
+
+==========================================================================
+  31. WINDOWS DEFENDER DETECTIONS
+==========================================================================
+  No Defender detections in last 90 days.
+
+  --- Defender Service Status ---
+  Real-time Protection:  True
+  Behavior Monitoring:   True
+  Tamper Protection:     False
+  Signatures Updated:    2026-03-05 05:13
+  Engine Version:        1.1.26010.1
+  Last Quick Scan:       2026-03-05 08:01
+  (Get-MpComputerStatus not available)
+
+==========================================================================
+  32. FIREWALL STATUS
+==========================================================================
+  Profile       Enabled  DefaultIn  DefaultOut  LogFile
+  ------------- -------- ---------- ----------  -------
+  Domain        True     NotConfigured NotConfigured ...ogFiles\Firewall\pfirewall.log
+  Private       True     NotConfigured NotConfigured ...ogFiles\Firewall\pfirewall.log
+  Public        True     NotConfigured NotConfigured ...ogFiles\Firewall\pfirewall.log
+
+==========================================================================
+  33. BITLOCKER STATUS
+==========================================================================
+  F:  Protection: Off | Encrypted: 0% | Method: None
+  H:  Protection: Off | Encrypted: 0% | Method: None
+  I:  Protection: Off | Encrypted: 0% | Method: None
+  C:  Protection: Off | Encrypted: 0% | Method: None
+  D:  Protection: Off | Encrypted: 0% | Method: None
+  G:  Protection: Off | Encrypted: 0% | Method: None
+
+==========================================================================
+  34. CHKDSK RESULTS
+==========================================================================
+  [Error] The parameter is incorrect
+
+==========================================================================
+  35. NTFS / FILESYSTEM ERRORS
+==========================================================================
+  [!] Found 1 NTFS error(s) in last 60 days
+
+  Event 140 (NTFS corruption on volume): 1 occurrence(s)
+
+  --- Last 10 NTFS errors ---
+  2026-02-27 08:25  #140  The system failed to flush data to the transaction log. Corruption may occur in ...
+
+  No volume manager errors.
+
+==========================================================================
+  36. DISK I/O TIMEOUTS & ERRORS
+==========================================================================
+  [!!!] Found 3 disk I/O event(s) in last 60 days
+
+  Event 51 (Paging error): 2x
+  Event 11 (Controller error (disk)): 1x
+
+  2026-03-05 14:16  [disk] #11 The driver detected a controller error on \Device\Harddisk3\DR3.
+  2026-02-27 08:25  [disk] #51 An error was detected on device \Device\Harddisk2\DR2 during a paging operation.
+  2026-02-27 08:25  [disk] #51 An error was detected on device \Device\Harddisk2\DR2 during a paging operation.
+
+==========================================================================
+  37. MEMORY DIAGNOSTIC RESULTS
+==========================================================================
+  Date: 2026-03-05 13:33:08
+  The Windows Memory Diagnostic tested the computer's memory and detected no errors
+
+  Date: 2026-03-05 13:33:08
+  The Windows Memory Diagnostic tested the computer's memory and detected no errors
+
+
+==========================================================================
+  38. GPU TDR / DISPLAY DRIVER CRASHES
+==========================================================================
+  No display driver crash/recovery events found.
+
+
+==========================================================================
+  39. RECENTLY CONNECTED DEVICES
+==========================================================================
+  Found 1 PnP device event(s) in last 30 days:
+
+  2026-03-04 14:48  #20003  Driver Management has concluded the process to add Service WUDFWpdFs for Device Insta...
+
+==========================================================================
+  40. CRASH DUMP CONFIGURATION
+==========================================================================
+  Dump Type:       Automatic Memory Dump
+  Dump File:       C:\Windows\MEMORY.DMP
+  Minidump Dir:    C:\Windows\Minidump
+  Auto Reboot:     Yes
+  Overwrite:       Yes
+
+  Note: Auto-reboot is ON. PC will automatically restart after BSOD
+  (this is why reboots may appear 'unexpected')
+
+==========================================================================
+  41. CONNECTIVITY TEST
+==========================================================================
+  --- DNS Resolution ---
+  google.com => 142.251.98.101 [OK]
+  microsoft.com => 13.107.213.45 [OK]
+  cloudflare.com => 104.16.133.229 [OK]
+
+  --- Ping Test ---
+  Gateway (192.168.50.1): 0ms avg [OK]
+  Cloudflare DNS (1.1.1.1): 8ms avg [OK]
+  Google DNS (8.8.8.8): 21ms avg [OK]
+
+  --- Active Connections (top listeners) ---
+  :135  svchost (PID 352)
+  :139  System (PID 4)
+  :445  System (PID 4)
+  :3050  fbserver (PID 4272)
+  :3551  apcupsd (PID 3080)
+  :5040  svchost (PID 6340)
+  :5939  TeamViewer_Service (PID 3548)
+  :6547  pcssagent (PID 4268)
+  :7070  AnyDesk (PID 3108)
+  :7680  svchost (PID 2760)
+  :45112  Viber (PID 8724)
+  :49664  lsass (PID 772)
+  :49665  wininit (PID 620)
+  :49666  svchost (PID 1324)
+  :49667  svchost (PID 1456)
+
+==========================================================================
+  42. WI-FI / WLAN EVENTS
+==========================================================================
+  No WLAN events found (or Wi-Fi not used).
+
+==========================================================================
+  43. TIME SYNCHRONIZATION
+==========================================================================
+  Leap Indicator: 3(not synchronized)
+  Stratum: 0 (unspecified)
+  Precision: -23 (119.209ns per tick)
+  Root Delay: 0.0000000s
+  Root Dispersion: 0.0000000s
+  ReferenceId: 0x00000000 (unspecified)
+  Last Successful Sync Time: unspecified
+  Source: Local CMOS Clock
+  Poll Interval: 10 (1024s)
+
+  --- W32Time errors (last 30 days) ---
+  [!] Found time sync errors
+  2026-03-05 07:42  NtpClient was unable to set a manual peer to use as a time source because of DNS...
+  2026-03-04 07:42  NtpClient was unable to set a manual peer to use as a time source because of DNS...
+  2026-03-03 07:44  NtpClient was unable to set a manual peer to use as a time source because of DNS...
+  2026-03-02 07:46  NtpClient was unable to set a manual peer to use as a time source because of DNS...
+  2026-02-28 07:54  NtpClient was unable to set a manual peer to use as a time source because of DNS...
+  2026-02-27 07:44  NtpClient was unable to set a manual peer to use as a time source because of DNS...
+  2026-02-26 07:37  NtpClient was unable to set a manual peer to use as a time source because of DNS...
+  2026-02-25 07:44  NtpClient was unable to set a manual peer to use as a time source because of DNS...
+  2026-02-24 07:44  NtpClient was unable to set a manual peer to use as a time source because of DNS...
+  2026-02-24 07:44  NtpClient was unable to set a manual peer to use as a time source because of DNS...
+
+==========================================================================
+  44. GROUP POLICY - REBOOT POLICIES
+==========================================================================
+  --- Windows Update reboot policy ---
+  No Group Policy for Windows Update reboot found (default settings).
+
+  --- Active hours ---
+  Active Hours: 8:00 - 17:00
+  (Windows won't auto-reboot during active hours)
+
+  --- Last GP application ---
+  Last time Group Policy was applied: 05.03.2026 at 14:27:40
+  The computer is a part of the following security groups
+
+==========================================================================
+  45. SYSTEM RESTORE POINTS
+==========================================================================
+  #     Date                 Type              Description
+  ----- -------------------- ----------------- -----------
+  232   2026-03-05 14:26:37  Application       Microsoft Visual C++ 2015-2022 Redistrib...
+  231   2026-02-25 11:56:55  Backup            Scheduled Checkpoint
+  230   2026-02-16 11:29:58  Backup            Scheduled Checkpoint
+
+  System Restore: Enabled
+
+==========================================================================
+  46. INSTALLED HOTFIXES
+==========================================================================
+  HotFixID    Type       Installed      Description
+  ----------- ---------- -------------- -----------
+  KB5072653   Security Update 2025-11-18     https://support.microsoft.com/help/5072653
+  KB5066791   Security Update 2025-10-20     https://support.microsoft.com/help/5066791
+  KB5066130   Update     2025-10-15     http://support.microsoft.com/?kbid=5066130
+  KB5066790   Security Update 2025-10-15     
+  KB5063979   Update     2025-09-10     
+  KB5063261   Update     2025-08-13     
+  KB5063706   Security Update 2025-07-09     
+  KB5059504   Update     2025-06-18     
+  KB5058526   Security Update 2025-06-03     
+  KB5054682   Update     2025-04-09     
+  KB5052916   Update     2025-03-12     
+  KB5050111   Update     2025-02-12     
+  KB5050388   Security Update 2025-01-15     
+  KB5046823   Update     2024-11-13     
+  KB5043130   Update     2024-10-09     
+  KB5043935   Security Update 2024-09-11     
+  KB5041579   Security Update 2024-08-19     
+  KB5039336   Update     2024-07-10     
+  KB5037995   Update     2024-06-12     
+  KB5037240   Update     2024-05-15     
+
+==========================================================================
+  47. VIRTUALIZATION (Hyper-V / WSL)
+==========================================================================
+  Hyper-V: Disabled
+  WSL: Disabled
+  VM Platform: Disabled
+  VBS Status: Disabled
+
+==========================================================================
+  48. PERFORMANCE COUNTERS (current snapshot)
+==========================================================================
+  --- CPU ---
+  CPU Load: 53%
+
+  --- Memory ---
+  Committed Memory: 6.3 / 10.4 GB (60.6%)
+
+  --- Disk ---
+
+==========================================================================
+  49. HANDLE / THREAD COUNT (top consumers)
+==========================================================================
+  --- Top 10 by Handle count ---
+  Handles   Threads  PID     Process
+  --------  -------  ------  -------
+  3897      185      4       System
+  2859      75       6264    explorer
+  2740      46       7096    chrome
+  1592      54       8724    Viber
+  1552      9        772     lsass
+  1548      54       8800    msedgewebview2
+  1520      15       904     svchost
+  1334      16       4760    WmiPrvSE
+  1325      10       352     svchost
+  1260      56       6972    ms-teams
+
+  System-wide:
+  Total Processes: 213 | Handles: 84147 | Threads: 
+
+==========================================================================
+  50. DCOM / RPC / WMI ERRORS (last 30 days)
+==========================================================================
+  [Error] The parameter is incorrect
+
+==========================================================================
+  51. UPS / BATTERY BACKUP DIAGNOSTICS
+==========================================================================
+  --- Windows UPS/Power events ---
+  2026-03-05 14:27:16  #109  The kernel power manager has initiated a shutdown transition.
+  2026-03-05 13:28:34  #109  The kernel power manager has initiated a shutdown transition.
+  2026-02-24 12:07:36  #109  The kernel power manager has initiated a shutdown transition.
+  2026-01-16 15:36:26  #109  The kernel power manager has initiated a shutdown transition.
+  2026-01-08 14:56:13  #109  The kernel power manager has initiated a shutdown transition.
+  2025-11-18 16:53:49  #109  The kernel power manager has initiated a shutdown transition.
+  2025-11-18 16:53:07  #109  The kernel power manager has initiated a shutdown transition.
+  2025-11-11 15:10:50  #109  The kernel power manager has initiated a shutdown transition.
+  2025-11-07 13:14:57  #109  The kernel power manager has initiated a shutdown transition.
+  2025-10-20 07:44:42  #109  The kernel power manager has initiated a shutdown transition.
+  2025-09-22 15:32:34  #109  The kernel power manager has initiated a shutdown transition.
+  2025-09-12 09:52:17  #109  The kernel power manager has initiated a shutdown transition.
+  2025-09-10 09:46:50  #109  The kernel power manager has initiated a shutdown transition.
+  2025-09-09 10:32:48  #109  The kernel power manager has initiated a shutdown transition.
+  2025-08-05 14:41:09  #109  The kernel power manager has initiated a shutdown transition.
+  2025-08-05 14:40:42  #109  The kernel power manager has initiated a shutdown transition.
+  2025-07-02 16:34:24  #109  The kernel power manager has initiated a shutdown transition.
+  2025-07-02 16:33:11  #109  The kernel power manager has initiated a shutdown transition.
+  2025-06-17 16:00:51  #109  The kernel power manager has initiated a shutdown transition.
+  2025-06-17 15:58:34  #109  The kernel power manager has initiated a shutdown transition.
+
+  --- UPS battery device ---
+  No UPS battery detected via WMI.
+  (UPS may not have USB/serial connection to PC, or driver not installed)
+
+  --- APC UPS Software ---
+  Service: PowerChute Serial Shutdown [Running]
+  Service: Apcupsd UPS Monitor [Running]
+
+  PowerChute logs found: C:\Program Files (x86)\APC\PowerChute Personal Edition
+  [Error] Cannot convert 'System.Object[]' to the type 'System.String' required by parameter 'Filter'. Specified method is not supported.
+
+  --- UPS Hardware Info (WMI) ---
+  [Cannot read WMI battery status] Invalid class 
+
+  --- UPS USB/HID Device ---
+  Device: APC UPS [OK]
+    ID: HID\VID_051D&PID_0003\6&2CC3651E&0&0000
+
+==========================================================================
+  SUMMARY
+==========================================================================
+
+  CRITICAL ISSUES FOUND: 3
+
+  1. Found 50 unexpected reboot(s)
+  2. High number of failed logins (50) - possible brute force
+  3. Found 3 disk I/O event(s) in last 60 days
+
+  RECOMMENDATIONS:
+  1. Update all drivers (chipset, GPU, Wi-Fi, BIOS) from manufacturer site
+  2. Run memory diagnostic: Win+R > mdsched.exe > Restart
+  3. Check disk integrity: chkdsk C: /f (requires reboot)
+  4. System file check: sfc /scannow
+  5. Component repair: DISM /Online /Cleanup-Image /RestoreHealth
+  6. Monitor temperatures with HWiNFO64 or HWMonitor
+  7. Check PSU/charger if power loss events without BugCheck
+  8. If WHEA errors: test RAM with memtest86, check CPU/GPU stability
+  9. Analyze .dmp files with free WinDbg or WhoCrashed for BSOD root cause
+
+==========================================================================
+  END OF REPORT
+==========================================================================

@@ -1,0 +1,520 @@
+﻿==============================================================================
+       HARDWARE DIAGNOSTICS & HEALTH CHECK
+       Generated: 2026-03-05 14:30:35
+       Admin: True
+==============================================================================
+
+==============================================================================
+  1. SYSTEM OVERVIEW
+==============================================================================
+  Computer:       Gigabyte Technology Co., Ltd. To be filled by O.E.M.
+  Motherboard:    Gigabyte Technology Co., Ltd. H110M-S2-CF (S/N: To be filled by O.E.M.)
+  BIOS:           F2 (2016-03-15)
+  OS:             Майкрософт Windows 10 Education 10.0.19045 Build 19045
+  Architecture:   64-bit
+  Install Date:   2022-09-12
+  Last Boot:      2026-03-05 14:27:34
+  Uptime:         0d 0h 3m
+  Domain:         WORKGROUP
+  User:           DESKTOP-NBDU3MU\User
+  Secure Boot:    N/A (Legacy BIOS or no access)
+  TPM:            False (Enabled: False, Version: )
+
+==============================================================================
+  2. CPU - DETAILED SPECS & HEALTH
+==============================================================================
+  Name:           Intel(R) Core(TM) i5-6400 CPU @ 2.70GHz
+  Socket:         U3E1
+  Cores:          4 physical / 4 logical
+  Max Clock:      2701 MHz
+  Current Clock:  2701 MHz
+  Voltage:        1 V
+  L2 Cache:       1 MB
+  L3 Cache:       6 MB
+  Load:           28%
+  Status:         OK
+  Virtualization:  True
+  [OK] CPU status OK
+
+  --- Temperature ---
+  ACPI\ThermalZone\TZ00_0: 27.8 C
+  [OK] Temperature 27.8 C - Normal
+  ACPI\ThermalZone\TZ01_0: 29.8 C
+  [OK] Temperature 29.8 C - Normal
+
+==============================================================================
+  3. CPU - QUICK STRESS TEST (10 seconds)
+==============================================================================
+  [TEST] Running CPU stress test (10 sec)...
+
+  Cores used:     4
+  Time:           18.2s
+  Operations:     263K total
+  Per core avg:   66K ops
+  Temp rise:      0 C
+  [OK] CPU stress test completed - all cores functional
+
+==============================================================================
+  4. RAM - DETAILED SPECS & HEALTH
+==============================================================================
+  Total:          7.85 GB
+  Free:           2.61 GB
+  Used:           66.8%
+  [OK] RAM usage normal: 66.8%
+  PageFile:       C:\pagefile.sys - 2560 MB (Used: 0 MB)
+
+  --- RAM Modules ---
+
+  Slots used:     1 / 4
+  [WARN] Single-channel mode (1 stick in 4 slots) - performance penalty ~15-30%
+
+  Slot 1: ChannelB-DIMM0
+    Size:         8 GB
+    Type:         DDR4 DIMM
+    Speed:        2133 MHz (Max: 2133 MHz)
+    Manufacturer: 0423
+    Part Number:  TEAMGROUP-UD4-2400
+    Serial:       01031466
+    Voltage:      1.2 V
+    Rank:         64-bit
+
+  --- Windows Memory Diagnostic Results ---
+  2026-03-05 13:33:08
+    The Windows Memory Diagnostic tested the computer's memory and detected no errors
+  [FAIL] Memory diagnostic found errors!
+  2026-03-05 13:33:08
+    The Windows Memory Diagnostic tested the computer's memory and detected no errors
+  [FAIL] Memory diagnostic found errors!
+
+==============================================================================
+  5. RAM - QUICK ALLOCATION TEST
+==============================================================================
+  [TEST] Testing RAM allocation and integrity...
+  Allocated 256 MB successfully
+  [OK] RAM test passed: 256 MB, pattern 0xAA/0x55, 0 errors
+
+  [INFO] This is a basic test. For thorough check: run mdsched.exe (requires reboot)
+  [INFO] For advanced test: use MemTest86 (bootable USB)
+
+==============================================================================
+  6. GPU - DETAILED SPECS & HEALTH
+==============================================================================
+  Name:           Intel(R) HD Graphics 530
+  Adapter:        Intel Corporation
+  VRAM:           1 GB
+  Driver:         26.20.100.7262
+  Driver Date:    2019-09-25
+  Resolution:     1920 x 1080 @ 74 Hz
+  Color Depth:    32 bit
+  Status:         OK
+  Availability:   3
+  DAC Type:       Internal
+  State:          Running/Full Power
+  [OK] GPU 'Intel(R) HD Graphics 530' status OK
+  [WARN] GPU driver is 6.4 years old - consider updating
+
+  --- GPU Crash/TDR Events (last 90 days) ---
+  [OK] No GPU crashes/TDR in last 90 days
+
+  --- DirectX Info ---
+  DirectX Version: 4.09.00.0904
+
+==============================================================================
+  7. GPU - QUICK RENDERING TEST
+==============================================================================
+  [TEST] Testing GPU via DirectX/GDI operations...
+  Operations:     800 draw calls
+  Time:           300 ms
+  Pixel readback: OK
+  [OK] GPU rendering test passed (800 operations in 300 ms)
+
+  [INFO] This tests GDI/software rendering. For GPU stress test use: FurMark or Unigine Heaven
+
+==============================================================================
+  8. DISKS - DETAILED SPECS & HEALTH
+==============================================================================
+  [0] Apacer AS350 256GB
+    Size:         238.5 GB
+    Interface:    IDE
+    Serial:       115E072308CD00379467
+    Firmware:     AP615PE0
+    Partitions:   4
+    Status:       OK
+    MediaType:    Fixed hard disk media
+    BytesPerSec:  512
+  [OK] Disk 'Apacer AS350 256GB' status OK
+
+  [1] TOSHIBA HDWD110
+    Size:         931.5 GB
+    Interface:    IDE
+    Serial:       7987HR5FS
+    Firmware:     MS2OA8R0
+    Partitions:   3
+    Status:       OK
+    MediaType:    Fixed hard disk media
+    BytesPerSec:  512
+  [OK] Disk 'TOSHIBA HDWD110' status OK
+
+  [2] Seagate Basic SCSI Disk Device
+    Size:         931.5 GB
+    Interface:    SCSI
+    Serial:       NABZXL2X
+    Firmware:     0712
+    Partitions:   1
+    Status:       OK
+    MediaType:    External hard disk media
+    BytesPerSec:  512
+  [OK] Disk 'Seagate Basic SCSI Disk Device' status OK
+
+  [3] Kingston DataTraveler 3.0 USB Device
+    Size:         57.7 GB
+    Interface:    USB
+    Serial:       0000000005
+    Firmware:     0000
+    Partitions:   1
+    Status:       OK
+    MediaType:    Removable Media
+    BytesPerSec:  512
+  [OK] Disk 'Kingston DataTraveler 3.0 USB Device' status OK
+
+  --- S.M.A.R.T. Health ---
+
+  Seagate Basic
+    Health:       Healthy
+    Media:        Unspecified
+    Bus:          USB
+    Size:         931.5 GB
+  [OK] Disk 'Seagate Basic' SMART: Healthy
+    Temperature:  28 C
+    PowerOn:      2273 hours (0.3 years)
+    Start/Stop:   2582
+    ReadErrors:   0
+    WriteErrors:  
+    Wear:         0%
+
+  TOSHIBA HDWD110
+    Health:       Healthy
+    Media:        HDD
+    Bus:          SATA
+    Size:         931.5 GB
+  [OK] Disk 'TOSHIBA HDWD110' SMART: Healthy
+    Temperature:  33 C
+    PowerOn:      12787 hours (1.5 years)
+    Start/Stop:   3475
+    ReadErrors:   0
+    WriteErrors:  
+    Wear:         0%
+
+  Kingston DataTraveler 3.0
+    Health:       Healthy
+    Media:        Unspecified
+    Bus:          USB
+    Size:         57.7 GB
+  [OK] Disk 'Kingston DataTraveler 3.0' SMART: Healthy
+    Temperature:  0 C
+    PowerOn:       hours (0 years)
+    Start/Stop:   
+    ReadErrors:   
+    WriteErrors:  
+    Wear:         0%
+
+  Apacer AS350 256GB
+    Health:       Healthy
+    Media:        SSD
+    Bus:          SATA
+    Size:         238.5 GB
+  [OK] Disk 'Apacer AS350 256GB' SMART: Healthy
+    Temperature:  33 C
+    PowerOn:      6554 hours (0.7 years)
+    Start/Stop:   
+    ReadErrors:   
+    WriteErrors:  
+    Wear:         0%
+
+  --- Volumes ---
+  C: 83.6 GB free / 145.9 GB (57.3%) [NTFS]
+  [OK] Drive C: space OK (57.3% free)
+  D: 89.3 GB free / 92 GB (97%) [NTFS]
+  [OK] Drive D: space OK (97% free)
+  F: 80.7 GB free / 299.5 GB (27%) [NTFS]
+  [OK] Drive F: space OK (27% free)
+  G: 593.4 GB free / 631.5 GB (94%) [NTFS]
+  [OK] Drive G: space OK (94% free)
+  H: 665 GB free / 931.5 GB (71.4%) [NTFS]
+  [OK] Drive H: space OK (71.4% free)
+
+==============================================================================
+  9. DISKS - SPEED TEST
+==============================================================================
+  [TEST] Running disk sequential R/W speed test...
+
+  Write:  1708.9 MB/s (128 MB sequential)
+  Read:   2092.6 MB/s (128 MB sequential)
+  4K Random Read: 5436 IOPS (21.23 MB/s)
+
+  [OK] SSD write speed: 1708.9 MB/s
+  [OK] SSD read speed: 2092.6 MB/s
+  [INFO] Test drive: C: (SSD). For thorough test use CrystalDiskMark.
+
+==============================================================================
+  10. DISKS - INTEGRITY CHECK
+==============================================================================
+  --- Volume dirty flags ---
+  [FAIL] Volume C: is DIRTY - filesystem errors pending
+  [FAIL] Volume D: is DIRTY - filesystem errors pending
+  [FAIL] Volume F: is DIRTY - filesystem errors pending
+  [FAIL] Volume G: is DIRTY - filesystem errors pending
+  [FAIL] Volume H: is DIRTY - filesystem errors pending
+
+  --- CHKDSK results from Event Log ---
+  [Error] The parameter is incorrect
+
+==============================================================================
+  11. NETWORK - ADAPTERS & CONNECTIVITY
+==============================================================================
+  Realtek PCIe GbE Family Controller
+    MAC: 40:8D:5C:EF:AA:AE | Speed: 100 Mbps | Connected
+    IP: 192.168.50.3, fe80::1eb5:d71b:e34f:5b49
+    Gateway: 192.168.50.1
+    DNS: 192.168.1.254, 8.8.8.8, 192.168.50.1
+
+  --- Connectivity Test ---
+  [OK] Gateway (192.168.50.1): 1.7ms avg, 0% loss
+  [OK] Cloudflare (1.1.1.1): 10ms avg, 0% loss
+  [OK] Google (8.8.8.8): 22.3ms avg, 0% loss
+
+  --- DNS Test ---
+  [OK] DNS: google.com => 142.250.130.113
+  [OK] DNS: microsoft.com => 13.107.213.45
+
+==============================================================================
+  12. PERIPHERALS & DEVICE STATUS
+==============================================================================
+  --- Audio ---
+  High Definition Audio Device [OK]
+  Intel(R) Display Audio [OK]
+
+  --- USB Controllers ---
+  Renesas USB 3.0 eXtensible Host Controller - 1.0 (Microsoft) [OK]
+  Intel(R) USB 3.0 eXtensible Host Controller - 1.0 (Microsoft) [OK]
+
+  --- Problem Devices ---
+  [OK] All devices appear OK
+
+  --- Monitors ---
+  Generic PnP Monitor (x) [OK]
+
+  --- Printers ---
+  OneNote for Windows 10 [3]
+  Microsoft XPS Document Writer [3]
+  Microsoft Print to PDF [3]
+  HP LaserJet MFP M129-M134 [3] [DEFAULT]
+  Fax [3]
+  AnyDesk Printer [3]
+
+==============================================================================
+  13. SYSTEM FILE INTEGRITY
+==============================================================================
+  --- CBS.log analysis ---
+  [OK] No corruption in CBS.log
+
+  --- Component Store Health ---
+  [TEST] Running DISM /CheckHealth...
+  No component store corruption detected.
+  The operation completed successfully.
+  [OK] DISM component store healthy
+
+  --- Last SFC result ---
+  [Error] The parameter is incorrect
+
+==============================================================================
+  14. WINDOWS ACTIVATION
+==============================================================================
+  Windows(R), Education edition:
+  Volume activation will expire 26.08.2026 12:53:22
+
+==============================================================================
+  15. DRIVERS SUMMARY
+==============================================================================
+  --- Key drivers ---
+
+  [DISPLAY]
+  Intel(R) HD Graphics 530                         v26.20.100.7262  2019-09-25
+
+  [MEDIA]
+  High Definition Audio Device                     v10.0.19041.3636 2023-10-19
+  Intel(R) Display Audio                           v10.26.0.8       2019-05-17
+
+  [NET]
+  Microsoft Kernel Debug Network Adapter           v10.0.19041.1    2006-06-21
+  Realtek PCIe GbE Family Controller               v10.50.511.2021  2021-11-05
+  WAN Miniport (IKEv2)                             v10.0.19041.1    2006-06-21
+  WAN Miniport (IP)                                v10.0.19041.1    2006-06-21
+  WAN Miniport (IPv6)                              v10.0.19041.1    2006-06-21
+  WAN Miniport (L2TP)                              v10.0.19041.1    2006-06-21
+  WAN Miniport (Network Monitor)                   v10.0.19041.1    2006-06-21
+  WAN Miniport (PPPOE)                             v10.0.19041.1    2006-06-21
+  WAN Miniport (PPTP)                              v10.0.19041.1    2006-06-21
+  WAN Miniport (SSTP)                              v10.0.19041.1    2006-06-21
+
+  [SYSTEM]
+  ACPI Fan                                         v10.0.19041.3636 2006-06-21
+  ACPI Fan                                         v10.0.19041.3636 2006-06-21
+  ACPI Fan                                         v10.0.19041.3636 2006-06-21
+  ACPI Fan                                         v10.0.19041.3636 2006-06-21
+  ACPI Fan                                         v10.0.19041.3636 2006-06-21
+  ACPI Fixed Feature Button                        v10.0.19041.3636 2006-06-21
+  ACPI Power Button                                v10.0.19041.3636 2006-06-21
+  ACPI Processor Aggregator                        v10.0.19041.1    2006-06-21
+  ACPI Sleep Button                                v10.0.19041.3636 2006-06-21
+  ACPI Thermal Zone                                v10.0.19041.3636 2006-06-21
+  ACPI Thermal Zone                                v10.0.19041.3636 2006-06-21
+  Charge Arbitration Driver                        v10.0.19041.1    2006-06-21
+  Composite Bus Enumerator                         v10.0.19041.1    2006-06-21
+  High Definition Audio Controller                 v10.0.19041.6157 2025-07-07
+  High precision event timer                       v10.0.19041.3636 2006-06-21
+  Intel(R) 100 Series/C230 Series Chipset Famil... v10.1.2.85       1970-01-01
+  Intel(R) 100 Series/C230 Series Chipset Famil... v10.1.2.85       1970-01-01
+  Intel(R) 100 Series/C230 Series Chipset Famil... v10.1.1.40       1970-01-01
+  Intel(R) Management Engine Interface             v11.7.0.1040     2017-07-18
+  Intel(R) Power Engine Plug-in                    v10.0.19041.5794 2006-06-21
+  Intel(R) Software Guard Extensions Device        v2.25.100.3      2024-09-13
+  Legacy device                                    v10.0.19041.3636 2006-06-21
+  Microsoft ACPI-Compliant System                  v10.0.19041.6456 2006-06-21
+  Microsoft Basic Display Driver                   v10.0.19041.3636 2006-06-21
+  Microsoft Basic Render Driver                    v10.0.19041.6216 2006-06-21
+  Microsoft Hyper-V Virtualization Infrastructu... v10.0.19041.5794 2006-06-21
+  Microsoft System Management BIOS Driver          v10.0.19041.1    2006-06-21
+  Microsoft Virtual Drive Enumerator               v10.0.19041.1    2006-06-21
+  Microsoft Windows Management Interface for AC... v10.0.19041.1    2006-06-21
+  Microsoft Windows Management Interface for AC... v10.0.19041.1    2006-06-21
+  Motherboard resources                            v10.0.19041.3636 2006-06-21
+  Motherboard resources                            v10.0.19041.3636 2006-06-21
+  Motherboard resources                            v10.0.19041.3636 2006-06-21
+  Motherboard resources                            v10.0.19041.3636 2006-06-21
+  Motherboard resources                            v10.0.19041.3636 2006-06-21
+  Motherboard resources                            v10.0.19041.3636 2006-06-21
+  Motherboard resources                            v10.0.19041.3636 2006-06-21
+  Motherboard resources                            v10.0.19041.3636 2006-06-21
+  Motherboard resources                            v10.0.19041.3636 2006-06-21
+  NDIS Virtual Network Adapter Enumerator          v10.0.19041.1    2006-06-21
+  Numeric data processor                           v10.0.19041.3636 2006-06-21
+  PCI Express Root Complex                         v10.0.19041.6456 2006-06-21
+  PCI standard host CPU bridge                     v10.0.19041.3636 2006-06-21
+  PCI standard ISA bridge                          v10.0.19041.3636 2006-06-21
+  PCI-to-PCI Bridge                                v10.0.19041.6456 2006-06-21
+  PCI-to-PCI Bridge                                v10.0.19041.6456 2006-06-21
+  PCI-to-PCI Bridge                                v10.0.19041.6456 2006-06-21
+  Plug and Play Software Device Enumerator         v10.0.19041.1    2019-06-12
+  Programmable interrupt controller                v10.0.19041.3636 2006-06-21
+  Remote Desktop Device Redirector Bus             v10.0.19041.1    2006-06-21
+  System CMOS/real time clock                      v10.0.19041.3636 2006-06-21
+  System timer                                     v10.0.19041.3636 2006-06-21
+  UMBus Root Bus Enumerator                        v10.0.19041.1    2006-06-21
+  Volume Manager                                   v10.0.19041.3636 2006-06-21
+
+  [USB]
+  Generic USB Hub                                  v10.0.19041.6456 2025-10-10
+  HP LaserJet MFP M129-M134(IPP WinUSB)            v44.0.3748.1716  2017-01-16
+  HP LaserJet MFP M129-M134(REST)                  v44.0.3748.1716  2017-01-16
+  HP LJ M129M134 (UNUSEDSCANSTUB)                  v44.0.3748.1716  2017-01-16
+  No Printer Attached                              v10.0.19041.6157 2006-06-21
+  Senselock EliteIV v2.x                           v3.1.0.0         2014-04-03
+  USB Composite Device                             v10.0.19041.6456 2006-06-21
+  USB Composite Device                             v10.0.19041.6456 2006-06-21
+  USB Mass Storage Device                          v10.0.19041.4355 2006-06-21
+  USB Printing Support                             v10.0.19041.6157 2006-06-21
+  USB Printing Support                             v10.0.19041.6157 2006-06-21
+  USB Root Hub (USB 3.0)                           v10.0.19041.6456 2025-10-10
+  USB Root Hub (USB 3.0)                           v10.0.19041.6456 2025-10-10
+  USB xHCI Compliant Host Controller               v10.0.19041.5794 2025-07-04
+  USB xHCI Compliant Host Controller               v10.0.19041.5794 2025-07-04
+
+  --- Unsigned Drivers ---
+  [WARN] Found 1 unsigned driver(s)
+  APC UPS (v1.3.0.0)
+
+==============================================================================
+  16. SECURITY OVERVIEW
+==============================================================================
+  Antivirus: Windows Defender - ON, Defs: Current
+  Firewall [Domain]: ON
+  Firewall [Private]: ON
+  Firewall [Public]: ON
+  UAC: Enabled
+
+==============================================================================
+  17. TOP PROCESSES (current snapshot)
+==============================================================================
+  --- By Memory ---
+  PID     Mem(MB)  CPU(s)   Handles  Process
+  ------  -------  -------  -------  -------
+  9308        596     24,5      499  msedgewebview2
+  3464        354     56,4      998  MsMpEng
+  8052        331      9,8      370  msedgewebview2
+  7096        272     10,4     2802  chrome
+  4268        253     27,5      986  pcssagent
+  8724        251      4,2     1603  Viber
+  1916        249      8,8      947  powershell
+  5556        230      8,6      927  powershell
+  6264        185     18,5     3119  explorer
+  8800        185      7,9     1556  msedgewebview2
+  5480        174      2,1      446  chrome
+  5256        153      2,8      890  chrome
+  3408        136      1,5      366  chrome
+  6652        123        2      345  chrome
+  8308        119      1,8     1038  PhoneExperienceHost
+
+  --- By CPU ---
+  PID     CPU(s)   Mem(MB)  Process
+  ------  -------  -------  -------
+  3464       56,4      354  MsMpEng
+  4268       27,5      253  pcssagent
+  9308       24,5      596  msedgewebview2
+  6264       18,5      185  explorer
+  4          13,6        1  System
+  4760       10,4       43  WmiPrvSE
+  7096       10,4      272  chrome
+  1120       10,2      106  dwm
+  8052        9,8      331  msedgewebview2
+  1916        8,8      252  powershell
+
+  [OK] No processes with excessive handle count
+
+==============================================================================
+  RESULTS SUMMARY
+==============================================================================
+
+  Tests run:      5
+    - Running CPU stress test (10 sec)...
+    - Testing RAM allocation and integrity...
+    - Testing GPU via DirectX/GDI operations...
+    - Running disk sequential R/W speed test...
+    - Running DISM /CheckHealth...
+
+  FAILURES:       7
+
+  1. [FAIL] Memory diagnostic found errors!
+  2. [FAIL] Memory diagnostic found errors!
+  3. [FAIL] Volume C: is DIRTY - filesystem errors pending
+  4. [FAIL] Volume D: is DIRTY - filesystem errors pending
+  5. [FAIL] Volume F: is DIRTY - filesystem errors pending
+  6. [FAIL] Volume G: is DIRTY - filesystem errors pending
+  7. [FAIL] Volume H: is DIRTY - filesystem errors pending
+
+  WARNINGS:       3
+
+  1. [WARN] Single-channel mode (1 stick in 4 slots) - performance penalty ~15-30%
+  2. [WARN] GPU driver is 6.4 years old - consider updating
+  3. [WARN] Found 1 unsigned driver(s)
+
+  RECOMMENDED TOOLS FOR DEEP TESTING:
+  - RAM:   MemTest86 (boot USB) or mdsched.exe (Windows built-in)
+  - Disk:  CrystalDiskMark (speed), CrystalDiskInfo (SMART detail)
+  - GPU:   FurMark (stress), GPU-Z (monitoring)
+  - CPU:   Prime95 or AIDA64 (stress + temperature)
+  - All:   HWiNFO64 (full hardware monitoring with sensors)
+
+==============================================================================
+  END OF HARDWARE DIAGNOSTICS
+==============================================================================
